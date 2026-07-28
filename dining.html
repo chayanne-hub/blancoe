@@ -423,7 +423,7 @@
       <span class="filter-label">Category</span>
       <span class="filter-toggle">−</span>
     </div>
-    <div class="filter-body open"><a href="#">All Dining</a><a href="#">Dining Tables</a><a href="#">Dining Chairs</a><a href="#">Sideboards</a><a href="#">Bar Carts</a><a href="#">Tableware</a></div>
+    <div class="filter-body open"><a href="dining.html">All Dining</a><a href="dining.html?subcategory=Dining%20Tables">Dining Tables</a><a href="dining.html?subcategory=Dining%20Chairs">Dining Chairs</a><a href="dining.html?subcategory=Sideboards">Sideboards</a><a href="dining.html?subcategory=Bar%20Carts">Bar Carts</a><a href="dining.html?subcategory=Tableware">Tableware</a></div>
     <div class="filter-row" data-filter="designer">
       <span class="filter-label">Designer</span>
       <span class="filter-toggle">+</span>
@@ -490,7 +490,10 @@
   async function loadProducts() {
     const grid = document.getElementById('productGrid');
     try {
-      const res = await fetch(`${API_BASE}/products?category=Dining&limit=24`, { credentials: 'include' });
+      const urlParams = new URLSearchParams(window.location.search);
+      const subcat = urlParams.get('subcategory');
+      const subcatQuery = subcat ? `&subcategory=${encodeURIComponent(subcat)}` : '';
+      const res = await fetch(`${API_BASE}/products?category=Dining${subcatQuery}&limit=24`, { credentials: 'include' });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Could not load products.');
 
