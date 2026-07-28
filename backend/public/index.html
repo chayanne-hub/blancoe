@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blancoe — Considered Furniture & Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Work+Sans:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#111111;
+    --paper:#ffffff;
+    --cream:#f7f5ef;
+    --line:#e4e1d8;
+    --mute:#8c8a82;
+    --scarlet:#fd342c;
+    --magenta:#fc3ba4;
+    --display:'Archivo', sans-serif;
+    --body:'Work Sans', sans-serif;
+    --serif:'Instrument Serif', serif;
+    --maxw:1440px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--paper); color:var(--ink); font-family:var(--body); -webkit-font-smoothing:antialiased;}
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  button{font-family:inherit; cursor:pointer; background:none; border:none;}
+  ul{list-style:none;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 32px;}
+
+  .ph{
+    width:100%; height:100%;
+    background:repeating-linear-gradient(45deg, #eeece4, #eeece4 10px, #f6f4ee 10px, #f6f4ee 20px);
+    border:1px dashed #b9b6ab; display:flex; align-items:center; justify-content:center; text-align:center; padding:10px;
+  }
+  .ph span{font-family:var(--display); font-weight:600; font-size:9px; letter-spacing:.5px; text-transform:uppercase; color:#8b877a; background:rgba(255,255,255,.85); padding:4px 8px; border-radius:4px; line-height:1.4;}
+
+  /* ---------- Promo bar ---------- */
+  .promo{background:linear-gradient(90deg, var(--scarlet), var(--magenta)); color:#fff; text-align:center; padding:8px 0; font-family:var(--display); font-weight:600; font-size:11px; letter-spacing:1px; text-transform:uppercase;}
+
+  /* ---------- Utility bar ---------- */
+  .util-bar{border-bottom:1px solid var(--line); font-size:11px;}
+  .util-bar .wrap{display:flex; justify-content:space-between; align-items:center; height:34px;}
+  .util-left{display:flex; gap:18px; color:var(--mute); letter-spacing:.2px;}
+  .util-right{display:flex; gap:18px;}
+  .util-right a{color:var(--mute);}
+  .util-right a:hover{color:var(--ink);}
+
+  /* ---------- Main header ---------- */
+  header{position:sticky; top:0; background:#fff; z-index:100; border-bottom:1px solid var(--line);}
+  .main-nav{display:flex; align-items:center; justify-content:space-between; height:74px;}
+  .logo-img{height:22px; width:auto; display:block;}
+  .nav-icons{display:flex; align-items:center; gap:20px;}
+  .nav-icons button, .nav-icons a{display:flex; align-items:center; justify-content:center;}
+  .nav-icons svg{width:19px; height:19px; stroke:var(--ink); fill:none; stroke-width:1.5;}
+  .cart-count{
+    position:relative;
+  }
+  .cart-count::after{
+    content:"2"; position:absolute; top:-6px; right:-8px; background:var(--ink); color:#fff;
+    font-size:9px; font-family:var(--display); font-weight:700; width:15px; height:15px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  /* ---------- Category bar + mega menu ---------- */
+  .cat-bar{border-top:1px solid var(--line);}
+  .cat-list{display:flex; justify-content:center; gap:2px;}
+  .cat-item{position:relative;}
+  .cat-item > a{
+    display:block; padding:14px 16px; font-family:var(--display); font-weight:600; font-size:12.5px;
+    letter-spacing:.4px; text-transform:uppercase; white-space:nowrap;
+  }
+  .cat-item.sale > a{color:var(--scarlet);}
+  .cat-item:hover > a{color:var(--mute);}
+  .mega{
+    position:absolute; top:100%; left:50%; transform:translateX(-50%) translateY(8px);
+    background:#fff; border:1px solid var(--line); box-shadow:0 18px 40px rgba(0,0,0,.08);
+    padding:32px; display:none; opacity:0; transition:opacity .15s ease;
+    width:760px; z-index:50;
+  }
+  .cat-item:hover .mega{display:grid; opacity:1;}
+  .mega{grid-template-columns:1fr 1fr 1.1fr;}
+  .mega-col h4{font-family:var(--display); font-weight:700; font-size:11px; letter-spacing:.8px; text-transform:uppercase; color:var(--mute); margin-bottom:14px;}
+  .mega-col a{display:block; font-size:13.5px; padding:5px 0; color:var(--ink);}
+  .mega-col a:hover{text-decoration:underline;}
+  .mega-promo{border-radius:4px; overflow:hidden;}
+  .mega-promo .ph{aspect-ratio:4/5;}
+  .mega-promo-label{padding-top:10px;}
+  .mega-promo-label .eyebrow{font-family:var(--serif); font-style:italic; font-size:15px; display:block;}
+  .mega-promo-label .cta{font-family:var(--display); font-weight:700; font-size:11px; letter-spacing:.5px; text-transform:uppercase; text-decoration:underline; margin-top:4px; display:inline-block;}
+
+  /* ---------- Mobile nav toggle (simplified, desktop-first page) ---------- */
+  .menu-toggle{display:none;}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative; height:640px; overflow:hidden;}
+  .hero .ph{border:none;}
+  .hero-copy{
+    position:absolute; left:0; right:0; bottom:60px; text-align:center; color:#fff; z-index:2;
+  }
+  .hero::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.45) 100%); z-index:1;}
+  .hero-copy .eyebrow{font-family:var(--display); font-weight:600; font-size:11px; letter-spacing:2px; text-transform:uppercase; opacity:.9;}
+  .hero-copy h1{font-family:var(--display); font-weight:700; font-size:clamp(30px,4.5vw,56px); letter-spacing:-1px; margin:12px 0 20px; text-transform:uppercase;}
+  .hero-copy .btn{
+    display:inline-flex; padding:14px 36px; background:#fff; color:var(--ink); font-family:var(--display);
+    font-weight:700; font-size:12px; letter-spacing:1px; text-transform:uppercase;
+  }
+
+  /* ---------- New In rail ---------- */
+  .newin{padding:60px 0 70px; border-bottom:1px solid var(--line);}
+  .newin-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:26px; flex-wrap:wrap; gap:10px;}
+  .newin-head h2{font-family:var(--display); font-weight:700; font-size:clamp(24px,2.6vw,34px); text-transform:uppercase; letter-spacing:-.5px;}
+  .newin-head p{font-size:13px; color:var(--mute); max-width:420px;}
+  .newin-head a{font-family:var(--display); font-weight:700; font-size:12px; letter-spacing:.5px; text-transform:uppercase; text-decoration:underline; white-space:nowrap;}
+  .newin-rail{display:flex; gap:20px; overflow-x:auto; padding-bottom:8px; scrollbar-width:thin;}
+  .rail-card{flex:none; width:270px;}
+  .rail-card .frame{aspect-ratio:4/5; border:1px solid var(--line); position:relative; overflow:hidden;}
+  .rail-card .frame img, .rail-card .frame .ph{width:100%; height:100%; object-fit:cover;}
+  .rail-card .wish{position:absolute; top:10px; right:10px; width:26px; height:26px; background:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center;}
+  .rail-card .wish svg{width:14px; height:14px; stroke:var(--ink); fill:none; stroke-width:1.6;}
+  .rail-card .info{padding-top:12px;}
+  .rail-card .brand{font-family:var(--display); font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:.3px;}
+  .rail-card .name{font-size:13px; color:#444; margin-top:2px;}
+  .rail-card .price{font-size:13px; margin-top:6px;}
+
+  /* ---------- Promo tile grid ---------- */
+  .promo-grid{padding:80px 0;}
+  .promo-row{display:grid; gap:20px; margin-bottom:20px;}
+  .promo-row.duo{grid-template-columns:1fr 1fr;}
+  .promo-row.trio{grid-template-columns:1fr 1fr 1fr;}
+  .promo-row.single{grid-template-columns:1fr;}
+  .tile{position:relative; overflow:hidden; display:block;}
+  .tile .ph{aspect-ratio:16/10;}
+  .tile.tall .ph{aspect-ratio:4/5;}
+  .tile::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.42) 100%);}
+  .tile-copy{position:absolute; left:28px; right:28px; bottom:24px; color:#fff; z-index:2;}
+  .tile-copy .eyebrow{font-family:var(--serif); font-style:italic; font-size:18px; display:block; margin-bottom:4px;}
+  .tile-copy h3{font-family:var(--display); font-weight:700; font-size:clamp(18px,1.8vw,24px); text-transform:uppercase; letter-spacing:-.3px; margin-bottom:8px;}
+  .tile-copy .cta{font-family:var(--display); font-weight:700; font-size:11px; letter-spacing:.5px; text-transform:uppercase; text-decoration:underline;}
+
+  /* ---------- Editorial ---------- */
+  .editorial{padding:0 0 90px;}
+  .editorial-head{text-align:center; margin-bottom:40px;}
+  .editorial-head .eyebrow{font-family:var(--display); font-weight:700; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--mute);}
+  .editorial-head h2{font-family:var(--display); font-weight:700; font-size:clamp(26px,3vw,38px); text-transform:uppercase; letter-spacing:-.5px; margin-top:8px;}
+  .editorial-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+  .story .frame{aspect-ratio:4/3; margin-bottom:14px;}
+  .story .frame .ph{border:none;}
+  .story .tag{font-family:var(--display); font-weight:700; font-size:10.5px; letter-spacing:1px; text-transform:uppercase; color:var(--scarlet); margin-top:14px; display:block;}
+  .story h4{font-family:var(--display); font-weight:600; font-size:16px; margin-top:6px; line-height:1.35;}
+
+  /* ---------- Newsletter ---------- */
+  .newsletter{background:var(--ink); color:#fff; padding:70px 0; text-align:center;}
+  .newsletter h2{font-family:var(--display); font-weight:700; font-size:clamp(24px,2.8vw,32px); text-transform:uppercase; letter-spacing:-.5px; margin-bottom:10px;}
+  .newsletter p{font-size:14px; color:#ccc; margin-bottom:26px;}
+  .newsletter-form{display:flex; max-width:420px; margin:0 auto; border:1px solid #fff; border-radius:30px; padding:5px 5px 5px 22px;}
+  .newsletter-form input{flex:1; background:none; border:none; outline:none; color:#fff; font-family:var(--body); font-size:13px;}
+  .newsletter-form input::placeholder{color:#999;}
+  .newsletter-form button{width:36px; height:36px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; flex:none;}
+  .newsletter-form button svg{width:15px; height:15px; stroke:var(--ink); fill:none; stroke-width:2;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--cream); padding:64px 0 0;}
+  .footer-top{display:grid; grid-template-columns:1.3fr repeat(4,1fr); gap:32px; padding-bottom:50px; border-bottom:1px solid var(--line);}
+  .footer-brand p{font-size:13px; color:#555; line-height:1.7; max-width:260px; margin-top:14px;}
+  .footer-social{display:flex; gap:14px; margin-top:18px;}
+  .footer-social a{width:32px; height:32px; border:1px solid var(--ink); border-radius:50%; display:flex; align-items:center; justify-content:center;}
+  .footer-social svg{width:14px; height:14px; stroke:var(--ink); fill:none; stroke-width:1.6;}
+  .footer-col h4{font-family:var(--display); font-weight:700; font-size:11.5px; letter-spacing:.6px; text-transform:uppercase; margin-bottom:16px;}
+  .footer-col a{display:block; font-size:13px; color:#444; margin-bottom:10px;}
+  .footer-col a:hover{color:#000; text-decoration:underline;}
+  .footer-bottom{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; padding:24px 0;}
+  .footer-legal{display:flex; gap:22px; flex-wrap:wrap;}
+  .footer-legal a{font-size:11.5px; color:#555;}
+  .payment-icons{display:flex; gap:8px;}
+  .payment-icons span{
+    width:38px; height:24px; border:1px solid var(--line); border-radius:3px; background:#fff;
+    font-family:var(--display); font-size:8px; font-weight:700; letter-spacing:.3px; color:var(--mute);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .copyright{font-size:11px; color:var(--mute); text-align:center; padding:18px 0; border-top:1px solid var(--line);}
+
+  .reveal{opacity:0; transform:translateY(20px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1; transform:none; transition:none;}}
+
+  @media (max-width:1100px){
+    .cat-list{overflow-x:auto; justify-content:flex-start;}
+    .mega{display:none !important;}
+    .promo-row.trio{grid-template-columns:1fr 1fr;}
+    .footer-top{grid-template-columns:1fr 1fr; gap:36px;}
+    .editorial-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:720px){
+    .util-bar{display:none;}
+    .promo-row.duo, .promo-row.trio{grid-template-columns:1fr;}
+    .editorial-grid{grid-template-columns:1fr;}
+    .footer-top{grid-template-columns:1fr;}
+    .hero{height:520px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="promo">Complimentary shipping on all orders over $500 — extra 15% off with code FALL15</div>
+
+<div class="util-bar">
+  <div class="wrap">
+    <div class="util-left">
+      <span>United States</span>
+      <span>Free shipping &amp; returns</span>
+    </div>
+    <div class="util-right">
+      <a href="trade-program.html">Trade Program</a>
+      <a href="customer-care.html">Customer Care</a>
+      <a href="track-order.html">Track Order</a>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap main-nav">
+    <button class="menu-toggle" aria-label="Menu">☰</button>
+    <a href="index.html" aria-label="Blancoe home">
+      <img class="logo-img" alt="Blancoe" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIGlkPSJMYXllcl8yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDUyMS4xMSAyOTI0LjM3Ij48ZyBpZD0iTGF5ZXJfMS0yIj48Zz48cGF0aCBkPSJNNDQ1MC4xMiwxNDY1LjMzYzAtNDU4LjEyLDAtOTE2LjI0LC4wMS0xMzc0LjM2LDAtOC42MS0uNTItMTcuMzIsLjUxLTI1LjgyLDEuODctMTUuMzUsMTAuODktMjQuNjgsMjYuNDctMjYuNSw3LjEtLjgzLDE0LjM1LS40OCwyMS41NC0uNDgsMjM4LjYtLjAyLDQ3Ny4yMS0uMDMsNzE1LjgxLDAsNDAuMDQsMCw1MC4zNCw4LjE2LDU4LjI3LDQ3LjQzLDIuODQsMTQuMDQsMy45OCwyOC40Miw2LjE0LDQyLjYyLDE1LjI4LDEwMC42LDMwLjY3LDIwMS4xOCw0NS44OSwzMDEuNzksMi41OCwxNy4wMyw0LjE1LDM0LjIsNi43Niw1MS4yMiwxNC45OCw5Ny43NSwzMC4xOSwxOTUuNDcsNDUuMiwyOTMuMjEsMi41LDE2LjMxLDQuMTUsMzIuNzUsNi42NSw0OS4wNiwxNC44OCw5Ny4wMywyOS45NSwxOTQuMDMsNDQuODEsMjkxLjA2LDIuNzEsMTcuNzMsNC4zOCwzNS42Miw3LjExLDUzLjM1LDE0LjgzLDk2LjMyLDI5LjkxLDE5Mi42LDQ0Ljc0LDI4OC45MiwyLjYyLDE3LjAyLDQuNCwzNC4xNiw2Ljc1LDUxLjIzLDExLjI2LDgxLjY2LDIyLjQzLDE2My4zMywzNC4wNSwyNDQuOTQsMS42MSwxMS4yOSwzLjAyLDIzLjk5LDkuMTQsMzIuODUsNS41OSw4LjA4LDE3LjQ2LDExLjgyLDI2LjU2LDE3LjQ4LDUuMDMtOC40NSwxNC42OC0xNy4wNCwxNC40MS0yNS4zMS0zLjk2LTEyNS41NS05LjIxLTI1MS4wNS0xNC4xNS0zNzYuNTctLjU2LTE0LjM0LTEuNDgtMjguNjgtMS40OS00My4wMi0uMDgtNDIyLjk0LS4wNy04NDUuODgtLjA2LTEyNjguODIsMC00Mi4yMSw5LjI3LTUxLjM5LDUyLjI2LTUxLjQsMTYzLjg2LS4wNSwzMjcuNzItLjAyLDQ5MS41OC0uMDIsNC4zMSwwLDguNjMtLjA1LDEyLjk0LC4xLDM3LjcsMS4zLDQ1LjI5LDguOTksNDUuMjksNDYuMTMsLjAxLDg2Mi4zOSwwLDE3MjQuNzksMCwyNTg3LjE4LDAsNjEuMDQtLjgzLDEyMi4wOSwuNDIsMTgzLjEsLjQ2LDIyLjM4LTguMTQsMzEuOTEtMjkuNTIsMzIuMTgtMTAuMDUsLjEzLTIwLjEsLjk0LTMwLjE0LC45NS0yNDEuNDgsLjA2LTQ4Mi45NiwuMDYtNzI0LjQ0LC4wNS0zNi4yNSwwLTM2LjUyLS41MS00Mi4xNC0zNi4wNy0xNS40My05Ny43LTMxLjE4LTE5NS4zNC00Ni41OS0yOTMuMDQtMTQuNzMtOTMuNDItMjkuMjQtMTg2Ljg4LTQzLjcyLTI4MC4zNS0yLjY0LTE3LjAyLTQuMzktMzQuMTctNy01MS4xOS0xNC45OC05Ny43My0zMC4xNS0xOTUuNDMtNDUuMTEtMjkzLjE2LTIuNS0xNi4zMS00LTMyLjc4LTYuNDktNDkuMDktMTQuOTYtOTcuNzQtMzAuMTMtMTk1LjQ0LTQ1LjA3LTI5My4xOS0yLjcxLTE3LjczLTQuMjctMzUuNjMtNy01My4zNS0xNC44MS05Ni4zMi0zMC4xMS0xOTIuNTctNDQuNTctMjg4Ljk0LTQuNDctMjkuNzgtNi40Mi01OS45NC0xMC40NS04OS44LTEuMi04Ljg5LTMuMTctMTkuOTMtOS4wNy0yNS4zMS01LjctNS4yLTE4Ljk3LTguMzYtMjUuMTQtNS4xNi02LjgzLDMuNTQtMTMuMjksMTUuMzgtMTMuMTYsMjMuNSwuNjcsNDMuMDQsMy40Niw4Ni4wNCw1LjUzLDEyOS4wNiw0LjM4LDkxLjAzLDEyLjI4LDE4Mi4wNSwxMi41NiwyNzMuMDksMS4zNCw0MzEuNTUsLjYxLDg2My4xMSwuNiwxMjk0LjY2LDAsMzUuMjgtMS4yOCwzNy43OC0zNS41LDM3Ljg4LTE3Ni43OSwuNDktMzUzLjU5LC40NS01MzAuMzksLjIyLTI2LjQyLS4wMy0zMC44Mi02LjE3LTMwLjgyLTM3LjEzLS4wMi00NjEuNzEtLjAxLTkyMy40My0uMDEtMTM4NS4xNFoiLz48cGF0aCBkPSJNMCwxNDY1LjI5QzAsMTAwNS43NywwLDU0Ni4yNCwwLDg2LjcxYzAtNDIuODUsNS42OC00OC41NSw0OC40OC00OC41NSwyNjguMDUtLjAyLDUzNi4xLS44OCw4MDQuMTUsLjU1LDIwOS4xNywxLjEyLDQ0Ny44LDIwLjIzLDUzOC4yNCwyNDMuNjUsNDUuOTYsMTEzLjU0LDU1LjE2LDIzNy4wNCw1Ny40MywzNTguMjcsMi4zMSwxMjMuNjUsMi44MywyNDcuNjEtLjU3LDM3MS4yNC0xLjkzLDcwLjEtNy42MSwxNDQuNzYtMzQuMDYsMjExLjU4LTI5LjYsNzQuOC04Ni41OSwxMjYuOTItMTU1LjA1LDE2Ni43OS0xOS44NiwxMS41Ny0yMC44OCwzOS44LTIuMDUsNTQuNjksMjEuMzIsMTYuODcsNDMuNjEsMzIuNSw2NS4zNCw0OC44NywxMDYuNDUsODAuMjIsMTUxLjgsMjIyLjMxLDE1Mi45NywzNTEuMjEsMS41NCwxNzAuMzUtLjk3LDM0MS4yNy00LjkxLDUxMS42OC00LjY2LDIwMC45NS03OC4xOCw0NTAuODEtMzAzLjYxLDUwMC43Ny05MS4zMSwyMC4yNC0xODMuNjMsMzEuMDktMjc3LjYzLDMwLjY5LTI4My4xNC0xLjItNTY2LjI4LS4zNS04NDkuNDItLjM4LTM1LjcyLDAtMzkuMy0zLjgtMzkuMy0zOS42MkMwLDIzODcuMjEsMCwxOTI2LjI1LDAsMTQ2NS4yOVptNjQ4LjY2LDUyOS4zNGMuMDgsMTAxLjU0LC40MSwyMDMuMDgsLjk5LDMwNC42MiwuMDgsMTMuNywxLjUxLDI5Ljg5LDEzLjMxLDM2Ljg2LDYuOTUsNC4xMSwzMy4yOSw1LjA0LDQxLjMzLDQuMjgsMjguNDctMi42OSw0My40My02LjYzLDcxLjI0LTEzLjMsMzIuMDUtNy42OSwzOC4xOS0zOC43MSwzOS43Ni03MC4yOCw4LjYzLTE3My44MS00LjQxLTUyMy44OS01LjQzLTUzOC43NC0yLjE0LTMxLjA3LTIwLjkyLTUwLjY4LTQzLjY5LTUzLjU5LTQwLjQ3LTUuMTctOTcuNi0xNS40LTExMC45NC0yLjA2LTguMjMsOC4yMy02LjA2LDIyLjMyLTYuMSwzMy45Ni0uMzksOTkuNDItLjU1LDE5OC44My0uNDYsMjk4LjI1Wm0uMTktMTA5Mi4zM2MwLDkxLjktLjEzLDE4My44LC4wNSwyNzUuNywuMSw0OS4zOSw0LjczLDUzLjY1LDU0LjM0LDUyLjU5LDMuNTktLjA4LDcuMTktLjEsMTAuNzctLjMxLDY4Ljk0LTQuMTYsOTQuNzItMzAuMzksOTcuMjItOTguODgsLjA1LTEuNDMsLjE1LTIuODcsLjE1LTQuMy0uMDgtMTQ3LjktLjE0LTI5NS43OS0uMzMtNDQzLjY5LS4wMS0xMC4wNC0xLjM2LTIwLjA3LTEuNDktMzAuMTEtLjQxLTMyLjg1LTMxLjQ2LTY4Ljc4LTY5LjU0LTY4LjY5LTE1Ljc3LC4wNC0zMS41My0yLjEtNDcuMzEtMy4wNy0zNi4wNC0yLjIxLTQzLjc3LDQuODEtNDMuODIsNDAuNzUtLjEzLDkzLjMzLS4wNCwxODYuNjctLjA0LDI4MC4wMVoiLz48cGF0aCBkPSJNNzg5Mi40OSwxNDYyLjY3YzAtMjg4LjY1LC4xMi01NzcuMy0uMDgtODY1Ljk1LS4wNS03Ni4wNCwxMy4xNC0xNTAuMDEsMzYuMzctMjIxLjkyLDYwLjEzLTE4Ni4xNCwyMzEuMjUtMjk4LjExLDQxMi44Ni0zNDIuOTUsMTc5LjExLTQ0LjIyLDM2MS40MS0yOS44NCw1NDEuNjUtNC40NSwxODIuNjYsMjUuNzMsMzI0LjU1LDE0MC40NSw0MDkuNTMsMjk4Ljc0LDgxLjc3LDE1Mi4zMyw2NC4wNSwzMzQuMTYsNjQuMTcsNTAwLjY3LC4zMyw0NTYuNjgsLjg1LDkxMy4zNi0uNDcsMTM3MC4wNC0uMjMsODAuOTMtNC44MSwxNjIuMzYtMTUuMDUsMjQyLjU3LTIxLjYsMTY5LjEyLTEyNi41MiwzMDguMjgtMjc1LjA5LDM4OC41MS0xODMuODIsOTkuMjctNDEzLjIsOTUuOTYtNjE2LjMyLDgyLjMtMTU4LjY4LTEwLjY3LTMyMC4xNS03OC4wNy00MjcuMzMtMTk3LjYxLTkyLjY0LTEwMy4zMy0xMzAuMzItMjQ3LjY4LTEzMC4zNi0zODMuOTktLjA4LTI2OS45OC0uNzQtNTM5Ljk3LTEuMTctODA5Ljk1LS4wMy0xOC42NywwLTM3LjM0LDAtNTYuMDFoMS4yOFptNjQ3LjU1LTMuODNjMCwyNTYuOTQtLjA3LDUxMy44OSwuMTIsNzcwLjgzLC4wMiwyNC4zOCwxLjI0LDQ4Ljc4LDIuNjMsNzMuMTQsMS42NywyOS4zNywxNS45OCw1Ni41OSw0MSw2Ni4xNCw1Ni40MSwyMS41NCwxMDkuNDcsMS45MiwxMTYuODQtNjcuNDIsMS44OS0xNy44LDIuMjItMzUuODMsMi4yMy01My43NSwuMS01MjMuOTQsLjEyLTEwNDcuODctLjEyLTE1NzEuODEsMC0yMi4xOS0xLjM1LTQ0LjUzLTQuMTgtNjYuNTMtNS4wNC0zOS4yNi01NS4zNS03MS40OC05Mi4xMy02MC4xNy00Mi45LDEzLjE5LTYyLjI3LDM3Ljc5LTY0LjI0LDgyLjgyLTEuMTksMjcuMjQtMi4wNSw1NC41MS0yLjA2LDgxLjc3LS4xNSwyNDguMzMtLjA5LDQ5Ni42Ni0uMDksNzQ0Ljk5WiIvPjxwYXRoIGQ9Ik00MDQxLjk1LDI4ODcuODRjLTkyLjcxLDAtMTg1LjQxLC4wNy0yNzguMTItLjAzLTI5LjI3LS4wMy0zMS45My0zLjItMzMuODQtMzEuNDgtOC42LTEyNi43MS0xNy42My0yNTMuMzktMjYuMTMtMzgwLjExLTEuMDgtMTYuMTEtOC4yNi0yNS41MS0yMy45OS0yOC4xOC03LjA2LTEuMi0xNC4yNC0yLjMtMjEuMzctMi4zMS04MC40OS0uMTYtMTYwLjk4LS40Mi0yNDEuNDcsLjAzLTM3LjEsLjIxLTQzLjc3LDYuMjMtNDYuMDQsNDMuMTUtNC4yMiw2OC43OC02LjM1LDEzNy42OS0xMS4xLDIwNi40Mi0zLjgxLDU1LjEtMTAuNzYsMTA5Ljk4LTE1LjIxLDE2NS4wNS0xLjYxLDE5LjkyLTEwLjU0LDI3LjgyLTMwLjA5LDI3LjU5LTQ1LjI3LS41My05MC41NS0uMTMtMTM1LjgyLS4xMy0xNDAuODYsMC0yODEuNzEsLjA0LTQyMi41Ny0uMDMtMzQuOTctLjAyLTM4LjI1LTIuNjctMzUuMi0zNi43NCwxNS4yMS0xNzAuMDMsMzEuMzgtMzM5Ljk5LDQ2LjM2LTUxMC4wNCw1LjQ4LTYyLjE5LDcuMTYtMTI0LjczLDEzLjA3LTE4Ni44OCwxMi43Ni0xMzQuMjUsMjguMzItMjY4LjI0LDQwLjUzLTQwMi41NCwxNC4wMy0xNTQuMzMsMjQuNy0zMDguOTcsMzguNjctNDYzLjMxLDExLjc3LTEzMCwyNy4zNS0yNTkuNjUsMzkuMTQtMzg5LjY1LDEzLjkzLTE1My42MiwyNC42MS0zMDcuNTQsMzguNTYtNDYxLjE2LDExLjAzLTEyMS40MiwyNC42NS0yNDIuNjEsMzcuNjMtMzYzLjg1LDMuMDYtMjguNjEsMTEuNjctMzUuNDIsNDAuNzMtMzUuNDMsMzQ3LjExLS4wNyw2OTQuMjItLjA3LDEwNDEuMzMsMCwzMi4zLDAsNDEuMzQsNy4wMyw0NC40NCwzOS4yMyw3LjQzLDc3LjExLDEyLjk4LDE1NC40MSwyMC40NSwyMzEuNTEsMTMuNDIsMTM4LjUyLDI4LjI3LDI3Ni45LDQxLjM2LDQxNS40NSw2LjQxLDY3Ljg2LDkuNjEsMTM2LjAyLDE1LjM0LDIwMy45NSw4LjE0LDk2LjUxLDE3LjI1LDE5Mi45MywyNS45NiwyODkuMzksOC41OSw5NS4wMiwxNy4yOSwxOTAuMDQsMjUuNzcsMjg1LjA3LDcuMDgsNzkuMzEsMTMuMzEsMTU4LjcsMjAuOTgsMjM3Ljk1LDEzLjU0LDEzOS45NCwyOC40NiwyNzkuNzUsNDEuNjYsNDE5LjczLDYuMjcsNjYuNDMsOS40NywxMzMuMTQsMTQuODcsMTk5LjY2LDYuMzcsNzguNjQsMTMuNDYsMTU3LjIzLDIwLjUxLDIzNS44Miw3LjY4LDg1LjczLDE2LjExLDE3MS40LDIzLjI3LDI1Ny4xOCwyLjU3LDMwLjgxLTIuMDYsMzQuNi0zMy42OSwzNC42NC05MS45OSwuMTItMTgzLjk3LC4wNC0yNzUuOTYsLjA1Wm0tNTA1Ljk3LTk4OC40NmMyNy4zMSwwLDU0LjYyLC4wOCw4MS45My0uMDIsMjguNC0uMSwzOC4wMS04Ljg3LDM3LjQxLTM2Ljk0LDQuNS00LjUtODEuNTMtMTAxNC42LTg0LjQtMTA2NC43Ni0xLjI1LTIxLjgzLTE1LjY2LTYyLjc5LTMyLjA0LTYzLjU3LTE0Ljk4LS43MS0yNy44Niw0MC42LTMwLjc0LDYxLjY3LTEuNDYsMTAuNjUtODguNzgsMTA2OS41Ny04OC43OCwxMDY3LjAzLS42MywyOS44OSw3LjE3LDM2LjUxLDM2Ljg1LDM2LjU5LDI2LjU5LC4wNyw1My4xOCwuMDIsNzkuNzcsLjAxWiIvPjxwYXRoIGQ9Ik02Mjg4LjM3LDE0NjIuNjdjMC0yODkuMzMsLjExLTU3OC42Ni0uMDgtODY3Ljk4LS4wOC0xMjAuMTYsMzAuMTEtMjUyLjgxLDEwNC41LTM1MC4wNiw3Mi45MS05NS4zMSwxNjUuNDktMTU3Ljk0LDI3OC4xNC0xOTYuODEsMTk4Ljc4LTY4LjU5LDQwNC4wNC01MS4yOSw2MDcuOTEtMjIuNjYsMjkyLjQxLDQxLjA3LDQ2NS45LDI5OS4wMyw0NjkuODIsNTc5LjQ3LDMuMzcsMjQxLjE1LDMuMjEsNDgyLjM1LDQuMjcsNzIzLjUyLC4xMiwyNi4zNS05LjE5LDM0LjA1LTQwLjQyLDM0LjA4LTE0MC44NCwuMTUtMjgxLjY4LC4wOC00MjIuNTIsLjA3LTUxLjAyLDAtMTAyLjA0LC4zMS0xNTMuMDUtLjI1LTM0Ljc1LS4zOC0zOC4wNi00LjI1LTM4LjA2LTM4LjU3LS4wMi0yMTAuMzYsLjA4LTQyMC43Mi0uMTUtNjMxLjA4LS4wMy0yNS4wOS0yLjEzLTUwLjE3LTIuNzctNzUuMjctMS4xNy00NS42NC00NC4wNy03Mi4xOC03OS4xMS03Mi42OC00MC40LS41Ny03NS42NSwzNC45NC03OC4yNiw3Ni42NC0xLjU3LDI1LjA2LTIuNTUsNTAuMjEtMi41Niw3NS4zMi0uMTQsNTEwLjQ2LS4xNCwxMDIwLjkyLS4wMiwxNTMxLjM4LDAsMjMuNjgsLjk3LDQ3LjM3LDIuMTQsNzEuMDMsMy42Myw3My4zLDYwLjQ3LDkzLjc2LDExOC43Niw3MS44NSwxOS42Ny03LjM5LDM1LjI3LTI1LjU4LDM3LjMxLTQ5LjIsMi40Ni0yOC41Nyw0LjM5LTU3LjI4LDQuNDQtODUuOTQsLjM2LTIwOC45MiwuMTktNDE3Ljg0LC4yMS02MjYuNzcsMC00OS41OCw2LjY0LTU2LjUsNTUuNDktNTYuNTIsMTgzLjI0LS4wOSwzNjYuNDctLjA3LDU0OS43MSwwLDM1Ljk3LC4wMSw0OC45MiwxMy4wNCw0OC45NCw0OS40OSwuMDUsMTUwLjEzLC42NiwzMDAuMjUsLjM2LDQ1MC4zOC0uMjgsMTQxLjIsNy45OCwyODguMzYtMjMuMyw0MjYuOTktMjUuNywxMTMuODktODMuNTksMjE1Ljg1LTE3MC4yNywyOTQuMjUtMjYuNjQsMjQuMS01OS4wMSw0Mi43NC05MC44NSw2MC4wOS0xMTkuNTQsNjUuMTItMjUwLjYzLDc5LjY3LTM4My44Niw4OC4wNC0xOTIuMDIsMTIuMDctNDI1LjgtMTAuMzMtNTg0LjQyLTEyOC43MS0xNzEuMTItMTI3LjcxLTIxMi4wNy0zMzIuMTYtMjEzLjA2LTUzMy4xOC0xLjMxLTI2NS42My0uNDgtNTMxLjI3LS40OC03OTYuOWgxLjI1WiIvPjxwYXRoIGQ9Ik05NDk3LjgsMTQ2Ni4xN2MwLTQ1OS41MywwLTkxOS4wNiwwLTEzNzguNTksMC00NC4xNCw1LjMyLTQ5LjQyLDQ5Ljc3LTQ5LjQyLDMwNi4xNC0uMDEsNjEyLjI4LDAsOTE4LjQyLDAsNS45NiwwLDExLjkyLS4xMSwxNy44NywuMTIsMjAuNjcsLjgzLDM3LjA1LDE3Ljc4LDM3LjA5LDM4LjQ3LC4xNiwxMDkuMTQsLjA4LDIxOC4yOCwuMDgsMzI3LjQxLDAsNDMuOCwuMjMsODcuNi0uMTEsMTMxLjQtLjI5LDM3LjM1LTguNjksNDUuNDctNDUuNjQsNDUuNDgtOTYuMywuMDMtMTkyLjYtLjA0LTI4OC44OSwuMDQtMzIuNjksLjAzLTM5LjY1LDYuNjItMzkuNjcsMzguODktLjEzLDE3Ny4zNS0uMTIsMzU0LjcsMCw1MzIuMDUsLjAyLDI3LjQ5LDUuMjQsMzIuNDcsMzMuMTIsMzIuNSw5OS4xNywuMTIsMTk4LjM0LDAsMjk3LjUyLC4wOCwzMS40OSwuMDMsMzQuMzQsMi45NSwzNC4zNSwzNC43MSwuMDQsMTUxLjUsLjAxLDMwMywwLDQ1NC41LDAsNS43NC0uMDQsMTEuNDktLjI5LDE3LjIzLTEuMjIsMjcuODMtNC4zMywzMS4wMy0zMS43NywzMS4wOS01Ni43NywuMTMtMTEzLjU1LC4wMy0xNzAuMzIsLjA0LTQzLjg0LDAtODcuNjctLjE5LTEzMS41MSwuMS0yMy44OSwuMTUtMzAuOTksNi44Ny0zMS4wMSwzMC45Ni0uMTcsMTc4LjctLjA1LDM1Ny40MSwuMDMsNTM2LjExLDAsNi4xNSwuMzUsMTYuMjIsLjgxLDIyLjM2LDIuMzYsMzEuNTIsNS4wMywzNC42OSwzNS4yNiwzNC43Miw5Ny43MywuMDksMTk1LjQ3LDAsMjkzLjIxLC4wNiw0MC44NywuMDMsNDQuOTEsNC4wNSw0NC45Miw0My44MSwuMDEsMTUzLjY1LC4wMywzMDcuMzEtLjAyLDQ2MC45NiwwLDMwLjI2LTUuNTMsMzYuMzktMzYuNTYsMzYuNDEtMzE3LjY0LC4xOS02MzUuMjgsLjE4LTk1Mi45MiwuMDQtMjkuMTYtLjAxLTMzLjcxLTUuNDQtMzMuNzItMzYuNDgtLjAyLTQ2MS42OC0uMDItOTIzLjM3LS4wMi0xMzg1LjA1WiIvPjxwYXRoIGQ9Ik0xNjAzLjY4LDE0NjUuNjNjMC00NTkuNSwwLTkxOSwwLTEzNzguNSwwLTQzLjM0LDUuNS00OC45Niw0OC4wNi00OC45NywxODEuOC0uMDIsMzYzLjYxLDAsNTQ1LjQxLDAsMi44NywwLDUuNzUsMCw4LjYyLC4wMiw0My40NSwuMzgsNDYuNzMsMy42LDQ2LjczLDQ2LjM3LDAsNzI4Ljc0LDAsMTQ1Ny40NywuMDcsMjE4Ni4yMSwwLDE1Ljc4LDEuMzYsMzEuNTYsMS4zNSw0Ny4zNC0uMDIsMjEuMiwxMC41NCwyOC42OCwzMS4xLDI4LjU4LDEwNi4zNS0uNDksMjEyLjctLjIzLDMxOS4wNS0uMjEsNi40NywwLDE0LjI2LTIuMDcsMTkuMDksLjc5LDcuNTQsNC40NywxNS4wNywxMS4zNiwxOC44MywxOS4wNywzLjEzLDYuNDIsLjkzLDE1LjQ5LC45MywyMy4zOCwuMDIsMTUzLjY1LC4wMywzMDcuMjksMCw0NjAuOTQsMCwzNS4xOC0xLjg5LDM3LjE4LTM2LjA0LDM3LjE4LTMyMC40OSwuMDMtNjQwLjk5LC4wMy05NjEuNDgtLjAxLTM4Ljk2LDAtNDEuNzItMi44Ni00MS43Mi00MS41MiwwLTQ2MC4yMiwwLTkyMC40MywwLTEzODAuNjVaIi8+PC9nPjwvZz48L3N2Zz4K" />
+    </a>
+    <div class="nav-icons">
+      <a href="#" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></a>
+      <a href="account.html" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 5-6.5 8-6.5s6.5 2 8 6.5"/></svg></a>
+      <a href="#" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.3 4 6.2 4c2.1 0 3.7 1.1 4.8 2.7C12.1 5.1 13.7 4 15.8 4 19.7 4 21.6 8.1 20 11.7 19.5 12.8 12 21 12 21z"/></svg></a>
+      <a href="cart.html" aria-label="Cart" class="cart-count"><svg viewBox="0 0 24 24"><path d="M6 8h12l1 13H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></a>
+    </div>
+  </div>
+
+  <nav class="cat-bar">
+    <ul class="cat-list wrap">
+      <li class="cat-item"><a href="new-in.html">New In</a></li>
+
+      <li class="cat-item">
+        <a href="living.html">Living</a>
+        <div class="mega">
+          <div class="mega-col">
+            <h4>Living Room</h4>
+            <a href="living.html">All Living</a>
+            <a href="living.html?subcategory=Sofas%20%26%20Sectionals">Sofas &amp; Sectionals</a>
+            <a href="living.html?subcategory=Armchairs">Armchairs</a>
+            <a href="living.html?subcategory=Coffee%20Tables">Coffee Tables</a>
+            <a href="living.html?subcategory=Console%20Tables">Console Tables</a>
+            <a href="living.html?subcategory=Bookcases%20%26%20Shelving">Bookcases &amp; Shelving</a>
+            <a href="rug-edit.html">Rugs</a>
+          </div>
+          <div class="mega-col">
+            <h4>Shop By</h4>
+            <a href="#">Boucl&eacute; Seating</a>
+            <a href="#">Sculptural Side Tables</a>
+            <a href="#">Statement Lighting</a>
+            <a href="#">Vintage &amp; Archive</a>
+          </div>
+          <div class="mega-col">
+            <a href="curated.html" class="mega-promo">
+              <div class="ph" role="img" aria-label="Living room styled with sculptural chrome furniture"><span>Living room edit</span></div>
+              <div class="mega-promo-label">
+                <span class="eyebrow">The Living Edit</span>
+                <span class="cta">Shop now</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </li>
+
+      <li class="cat-item">
+        <a href="bedroom.html">Bedroom</a>
+        <div class="mega">
+          <div class="mega-col">
+            <h4>Bedroom</h4>
+            <a href="bedroom.html">All Bedroom</a>
+            <a href="bedroom.html?subcategory=Beds%20%26%20Headboards">Beds &amp; Headboards</a>
+            <a href="bedroom.html?subcategory=Nightstands">Nightstands</a>
+            <a href="bedroom.html?subcategory=Dressers">Dressers</a>
+            <a href="bedroom.html?subcategory=Mirrors">Mirrors</a>
+            <a href="bedroom.html?subcategory=Bedding%20%26%20Throws">Bedding &amp; Throws</a>
+          </div>
+          <div class="mega-col">
+            <h4>Shop By</h4>
+            <a href="#">Upholstered Beds</a>
+            <a href="#">Walnut &amp; Oak</a>
+            <a href="#">Quiet Luxury</a>
+          </div>
+          <div class="mega-col">
+            <a href="bedroom.html" class="mega-promo">
+              <div class="ph" role="img" aria-label="Bedroom styled with a walnut bed frame"><span>Bedroom edit</span></div>
+              <div class="mega-promo-label">
+                <span class="eyebrow">Slow Mornings</span>
+                <span class="cta">Shop now</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </li>
+
+      <li class="cat-item"><a href="dining.html">Dining</a></li>
+      <li class="cat-item"><a href="lighting.html">Lighting</a></li>
+      <li class="cat-item"><a href="outdoor.html">Outdoor</a></li>
+      <li class="cat-item"><a href="storage.html">Storage</a></li>
+
+      <li class="cat-item">
+        <a href="designers.html">Designers</a>
+        <div class="mega">
+          <div class="mega-col">
+            <h4>Featured Designers</h4>
+            <a href="designers.html">All Designers</a>
+            <a href="#">Julian Church</a>
+            <a href="#">&Acirc;mbre</a>
+            <a href="#">Louise Rowe</a>
+            <a href="#">Eully</a>
+          </div>
+          <div class="mega-col">
+            <h4>Our Picks</h4>
+            <a href="#">New Designers</a>
+            <a href="#">Exclusives</a>
+            <a href="#">Limited Editions</a>
+          </div>
+          <div class="mega-col">
+            <a href="#" class="mega-promo">
+              <div class="ph" role="img" aria-label="Designer spotlight studio portrait"><span>Designer spotlight</span></div>
+              <div class="mega-promo-label">
+                <span class="eyebrow">Studio Visit</span>
+                <span class="cta">Meet the maker</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </li>
+
+      <li class="cat-item sale"><a href="sale.html">Sale</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero reveal">
+  <div class="ph" role="img" aria-label="Full-bleed campaign photo of a considered living room"><span>Campaign: The Autumn Collection</span></div>
+  <div class="hero-copy wrap">
+    <span class="eyebrow">The Autumn Collection</span>
+    <h1>Furniture for a slower kind of home</h1>
+    <a href="new-in.html" class="btn">Shop the edit</a>
+  </div>
+</section>
+
+<!-- New In rail -->
+<section class="newin">
+  <div class="wrap">
+    <div class="newin-head reveal">
+      <div>
+        <h2>New In</h2>
+        <p>142 new pieces, arriving five days a week — the latest from the studio and our designer partners.</p>
+      </div>
+      <a href="new-in.html">Shop all New In</a>
+    </div>
+    <div class="newin-rail reveal">
+      <article class="rail-card"><a href="product.html?slug=mbre-nuage-armchair" style="display:block; color:inherit;">
+        <div class="frame"><div class="ph" role="img" aria-label="Boucl\u00e9 armchair"><span>Boucl&eacute; armchair</span></div><span class="wish"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.3 4 6.2 4c2.1 0 3.7 1.1 4.8 2.7C12.1 5.1 13.7 4 15.8 4 19.7 4 21.6 8.1 20 11.7 19.5 12.8 12 21 12 21z"/></svg></span></div>
+        <div class="info"><div class="brand">&Acirc;mbre</div><div class="name">Nuage Armchair</div><div class="price">2,450 $</div></div>
+      </a></article>
+      <article class="rail-card"><a href="product.html?slug=julian-church-orbit-coffee-table" style="display:block; color:inherit;">
+        <div class="frame"><div class="ph" role="img" aria-label="Sculptural chrome coffee table"><span>Chrome coffee table</span></div><span class="wish"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.3 4 6.2 4c2.1 0 3.7 1.1 4.8 2.7C12.1 5.1 13.7 4 15.8 4 19.7 4 21.6 8.1 20 11.7 19.5 12.8 12 21 12 21z"/></svg></span></div>
+        <div class="info"><div class="brand">Julian Church</div><div class="name">Orbit Coffee Table</div><div class="price">3,900 $</div></div>
+      </a></article>
+      <article class="rail-card"><a href="product.html?slug=eully-arles-dining-chair" style="display:block; color:inherit;">
+        <div class="frame"><div class="ph" role="img" aria-label="Walnut dining chair"><span>Walnut dining chair</span></div><span class="wish"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.3 4 6.2 4c2.1 0 3.7 1.1 4.8 2.7C12.1 5.1 13.7 4 15.8 4 19.7 4 21.6 8.1 20 11.7 19.5 12.8 12 21 12 21z"/></svg></span></div>
+        <div class="info"><div class="brand">Eully</div><div class="name">Arles Dining Chair</div><div class="price">890 $</div></div>
+      </a></article>
+      <article class="rail-card"><a href="product.html?slug=eully-weaves-rug-natural" style="display:block; color:inherit;">
+        <div class="frame"><div class="ph" role="img" aria-label="Handwoven rug"><span>Handwoven rug</span></div><span class="wish"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.3 4 6.2 4c2.1 0 3.7 1.1 4.8 2.7C12.1 5.1 13.7 4 15.8 4 19.7 4 21.6 8.1 20 11.7 19.5 12.8 12 21 12 21z"/></svg></span></div>
+        <div class="info"><div class="brand">Eully</div><div class="name">Weaves Rug, Natural</div><div class="price">2,290 $</div></div>
+      </a></article>
+      <article class="rail-card"><a href="product.html?slug=mbre-halo-floor-lamp" style="display:block; color:inherit;">
+        <div class="frame"><div class="ph" role="img" aria-label="Brass floor lamp"><span>Brass floor lamp</span></div><span class="wish"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.3 4 6.2 4c2.1 0 3.7 1.1 4.8 2.7C12.1 5.1 13.7 4 15.8 4 19.7 4 21.6 8.1 20 11.7 19.5 12.8 12 21 12 21z"/></svg></span></div>
+        <div class="info"><div class="brand">&Acirc;mbre</div><div class="name">Halo Floor Lamp</div><div class="price">1,680 $</div></div>
+      </a></article>
+      <article class="rail-card"><a href="product.html?slug=louise-rowe-terra-table-lamp" style="display:block; color:inherit;">
+        <div class="frame"><div class="ph" role="img" aria-label="Ceramic table lamp"><span>Ceramic table lamp</span></div><span class="wish"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.3 4 6.2 4c2.1 0 3.7 1.1 4.8 2.7C12.1 5.1 13.7 4 15.8 4 19.7 4 21.6 8.1 20 11.7 19.5 12.8 12 21 12 21z"/></svg></span></div>
+        <div class="info"><div class="brand">Louise Rowe</div><div class="name">Terra Table Lamp</div><div class="price">640 $</div></div>
+      </a></article>
+    </div>
+  </div>
+</section>
+
+<!-- Promo tile grid -->
+<section class="promo-grid">
+  <div class="wrap">
+    <div class="promo-row duo reveal">
+      <a href="outdoor.html" class="tile tall">
+        <div class="ph" role="img" aria-label="Outdoor furniture on a terrace"><span>Outdoor edit</span></div>
+        <div class="tile-copy">
+          <span class="eyebrow">Al Fresco</span>
+          <h3>Outdoor living, considered</h3>
+          <span class="cta">Shop the edit</span>
+        </div>
+      </a>
+      <a href="designers.html" class="tile tall">
+        <div class="ph" role="img" aria-label="Designer spotlight on Julian Church"><span>Designer spotlight</span></div>
+        <div class="tile-copy">
+          <span class="eyebrow">Studio Visit</span>
+          <h3>Julian Church's sculptural forms</h3>
+          <span class="cta">Meet the designer</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="promo-row trio reveal">
+      <a href="living.html" class="tile">
+        <div class="ph" role="img" aria-label="Small space furniture solutions"><span>Small space edit</span></div>
+        <div class="tile-copy">
+          <span class="eyebrow">Space Savers</span>
+          <h3>Furniture for smaller rooms</h3>
+          <span class="cta">Shop now</span>
+        </div>
+      </a>
+      <a href="dining.html" class="tile">
+        <div class="ph" role="img" aria-label="Dining room table setting"><span>Dining edit</span></div>
+        <div class="tile-copy">
+          <span class="eyebrow">Table Manners</span>
+          <h3>Host season starts here</h3>
+          <span class="cta">Shop now</span>
+        </div>
+      </a>
+      <a href="rug-edit.html" class="tile">
+        <div class="ph" role="img" aria-label="Rug and textile collection"><span>Rugs &amp; textiles</span></div>
+        <div class="tile-copy">
+          <span class="eyebrow">Underfoot</span>
+          <h3>The new rug collection</h3>
+          <span class="cta">Shop now</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="promo-row single reveal">
+      <a href="curated.html" class="tile">
+        <div class="ph" role="img" aria-label="Curated by Léa DésChanel wide banner"><span>Curated by L&eacute;a D&eacute;sChanel</span></div>
+        <div class="tile-copy">
+          <span class="eyebrow">Guest Curator</span>
+          <h3>L&eacute;a D&eacute;sChanel's edit of the season</h3>
+          <span class="cta">Shop the edit</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Editorial -->
+<section class="editorial">
+  <div class="wrap">
+    <div class="editorial-head reveal">
+      <span class="eyebrow">The Gazette</span>
+      <h2>Design Stories</h2>
+    </div>
+    <div class="editorial-grid reveal">
+      <a href="#" class="story">
+        <div class="frame"><div class="ph" role="img" aria-label="Interior styling story"><span>Interiors</span></div></div>
+        <span class="tag">Interiors</span>
+        <h4>How to layer a room without overcrowding it</h4>
+      </a>
+      <a href="#" class="story">
+        <div class="frame"><div class="ph" role="img" aria-label="Material guide story"><span>Materials</span></div></div>
+        <span class="tag">Materials</span>
+        <h4>A short guide to boucl&eacute;, and why it's everywhere</h4>
+      </a>
+      <a href="#" class="story">
+        <div class="frame"><div class="ph" role="img" aria-label="Designer profile story"><span>Profiles</span></div></div>
+        <span class="tag">Profiles</span>
+        <h4>Inside &Acirc;mbre's Paris studio</h4>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="newsletter">
+  <div class="wrap">
+    <h2>Be the first to know</h2>
+    <p>New arrivals, designer collaborations, and studio stories — straight to your inbox.</p>
+    <form class="newsletter-form" onsubmit="return false;">
+      <input type="email" placeholder="Email address" aria-label="Email address">
+      <button type="submit" aria-label="Subscribe"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img class="logo-img" alt="Blancoe" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIGlkPSJMYXllcl8yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDUyMS4xMSAyOTI0LjM3Ij48ZyBpZD0iTGF5ZXJfMS0yIj48Zz48cGF0aCBkPSJNNDQ1MC4xMiwxNDY1LjMzYzAtNDU4LjEyLDAtOTE2LjI0LC4wMS0xMzc0LjM2LDAtOC42MS0uNTItMTcuMzIsLjUxLTI1LjgyLDEuODctMTUuMzUsMTAuODktMjQuNjgsMjYuNDctMjYuNSw3LjEtLjgzLDE0LjM1LS40OCwyMS41NC0uNDgsMjM4LjYtLjAyLDQ3Ny4yMS0uMDMsNzE1LjgxLDAsNDAuMDQsMCw1MC4zNCw4LjE2LDU4LjI3LDQ3LjQzLDIuODQsMTQuMDQsMy45OCwyOC40Miw2LjE0LDQyLjYyLDE1LjI4LDEwMC42LDMwLjY3LDIwMS4xOCw0NS44OSwzMDEuNzksMi41OCwxNy4wMyw0LjE1LDM0LjIsNi43Niw1MS4yMiwxNC45OCw5Ny43NSwzMC4xOSwxOTUuNDcsNDUuMiwyOTMuMjEsMi41LDE2LjMxLDQuMTUsMzIuNzUsNi42NSw0OS4wNiwxNC44OCw5Ny4wMywyOS45NSwxOTQuMDMsNDQuODEsMjkxLjA2LDIuNzEsMTcuNzMsNC4zOCwzNS42Miw3LjExLDUzLjM1LDE0LjgzLDk2LjMyLDI5LjkxLDE5Mi42LDQ0Ljc0LDI4OC45MiwyLjYyLDE3LjAyLDQuNCwzNC4xNiw2Ljc1LDUxLjIzLDExLjI2LDgxLjY2LDIyLjQzLDE2My4zMywzNC4wNSwyNDQuOTQsMS42MSwxMS4yOSwzLjAyLDIzLjk5LDkuMTQsMzIuODUsNS41OSw4LjA4LDE3LjQ2LDExLjgyLDI2LjU2LDE3LjQ4LDUuMDMtOC40NSwxNC42OC0xNy4wNCwxNC40MS0yNS4zMS0zLjk2LTEyNS41NS05LjIxLTI1MS4wNS0xNC4xNS0zNzYuNTctLjU2LTE0LjM0LTEuNDgtMjguNjgtMS40OS00My4wMi0uMDgtNDIyLjk0LS4wNy04NDUuODgtLjA2LTEyNjguODIsMC00Mi4yMSw5LjI3LTUxLjM5LDUyLjI2LTUxLjQsMTYzLjg2LS4wNSwzMjcuNzItLjAyLDQ5MS41OC0uMDIsNC4zMSwwLDguNjMtLjA1LDEyLjk0LC4xLDM3LjcsMS4zLDQ1LjI5LDguOTksNDUuMjksNDYuMTMsLjAxLDg2Mi4zOSwwLDE3MjQuNzksMCwyNTg3LjE4LDAsNjEuMDQtLjgzLDEyMi4wOSwuNDIsMTgzLjEsLjQ2LDIyLjM4LTguMTQsMzEuOTEtMjkuNTIsMzIuMTgtMTAuMDUsLjEzLTIwLjEsLjk0LTMwLjE0LC45NS0yNDEuNDgsLjA2LTQ4Mi45NiwuMDYtNzI0LjQ0LC4wNS0zNi4yNSwwLTM2LjUyLS41MS00Mi4xNC0zNi4wNy0xNS40My05Ny43LTMxLjE4LTE5NS4zNC00Ni41OS0yOTMuMDQtMTQuNzMtOTMuNDItMjkuMjQtMTg2Ljg4LTQzLjcyLTI4MC4zNS0yLjY0LTE3LjAyLTQuMzktMzQuMTctNy01MS4xOS0xNC45OC05Ny43My0zMC4xNS0xOTUuNDMtNDUuMTEtMjkzLjE2LTIuNS0xNi4zMS00LTMyLjc4LTYuNDktNDkuMDktMTQuOTYtOTcuNzQtMzAuMTMtMTk1LjQ0LTQ1LjA3LTI5My4xOS0yLjcxLTE3LjczLTQuMjctMzUuNjMtNy01My4zNS0xNC44MS05Ni4zMi0zMC4xMS0xOTIuNTctNDQuNTctMjg4Ljk0LTQuNDctMjkuNzgtNi40Mi01OS45NC0xMC40NS04OS44LTEuMi04Ljg5LTMuMTctMTkuOTMtOS4wNy0yNS4zMS01LjctNS4yLTE4Ljk3LTguMzYtMjUuMTQtNS4xNi02LjgzLDMuNTQtMTMuMjksMTUuMzgtMTMuMTYsMjMuNSwuNjcsNDMuMDQsMy40Niw4Ni4wNCw1LjUzLDEyOS4wNiw0LjM4LDkxLjAzLDEyLjI4LDE4Mi4wNSwxMi41NiwyNzMuMDksMS4zNCw0MzEuNTUsLjYxLDg2My4xMSwuNiwxMjk0LjY2LDAsMzUuMjgtMS4yOCwzNy43OC0zNS41LDM3Ljg4LTE3Ni43OSwuNDktMzUzLjU5LC40NS01MzAuMzksLjIyLTI2LjQyLS4wMy0zMC44Mi02LjE3LTMwLjgyLTM3LjEzLS4wMi00NjEuNzEtLjAxLTkyMy40My0uMDEtMTM4NS4xNFoiLz48cGF0aCBkPSJNMCwxNDY1LjI5QzAsMTAwNS43NywwLDU0Ni4yNCwwLDg2LjcxYzAtNDIuODUsNS42OC00OC41NSw0OC40OC00OC41NSwyNjguMDUtLjAyLDUzNi4xLS44OCw4MDQuMTUsLjU1LDIwOS4xNywxLjEyLDQ0Ny44LDIwLjIzLDUzOC4yNCwyNDMuNjUsNDUuOTYsMTEzLjU0LDU1LjE2LDIzNy4wNCw1Ny40MywzNTguMjcsMi4zMSwxMjMuNjUsMi44MywyNDcuNjEtLjU3LDM3MS4yNC0xLjkzLDcwLjEtNy42MSwxNDQuNzYtMzQuMDYsMjExLjU4LTI5LjYsNzQuOC04Ni41OSwxMjYuOTItMTU1LjA1LDE2Ni43OS0xOS44NiwxMS41Ny0yMC44OCwzOS44LTIuMDUsNTQuNjksMjEuMzIsMTYuODcsNDMuNjEsMzIuNSw2NS4zNCw0OC44NywxMDYuNDUsODAuMjIsMTUxLjgsMjIyLjMxLDE1Mi45NywzNTEuMjEsMS41NCwxNzAuMzUtLjk3LDM0MS4yNy00LjkxLDUxMS42OC00LjY2LDIwMC45NS03OC4xOCw0NTAuODEtMzAzLjYxLDUwMC43Ny05MS4zMSwyMC4yNC0xODMuNjMsMzEuMDktMjc3LjYzLDMwLjY5LTI4My4xNC0xLjItNTY2LjI4LS4zNS04NDkuNDItLjM4LTM1LjcyLDAtMzkuMy0zLjgtMzkuMy0zOS42MkMwLDIzODcuMjEsMCwxOTI2LjI1LDAsMTQ2NS4yOVptNjQ4LjY2LDUyOS4zNGMuMDgsMTAxLjU0LC40MSwyMDMuMDgsLjk5LDMwNC42MiwuMDgsMTMuNywxLjUxLDI5Ljg5LDEzLjMxLDM2Ljg2LDYuOTUsNC4xMSwzMy4yOSw1LjA0LDQxLjMzLDQuMjgsMjguNDctMi42OSw0My40My02LjYzLDcxLjI0LTEzLjMsMzIuMDUtNy42OSwzOC4xOS0zOC43MSwzOS43Ni03MC4yOCw4LjYzLTE3My44MS00LjQxLTUyMy44OS01LjQzLTUzOC43NC0yLjE0LTMxLjA3LTIwLjkyLTUwLjY4LTQzLjY5LTUzLjU5LTQwLjQ3LTUuMTctOTcuNi0xNS40LTExMC45NC0yLjA2LTguMjMsOC4yMy02LjA2LDIyLjMyLTYuMSwzMy45Ni0uMzksOTkuNDItLjU1LDE5OC44My0uNDYsMjk4LjI1Wm0uMTktMTA5Mi4zM2MwLDkxLjktLjEzLDE4My44LC4wNSwyNzUuNywuMSw0OS4zOSw0LjczLDUzLjY1LDU0LjM0LDUyLjU5LDMuNTktLjA4LDcuMTktLjEsMTAuNzctLjMxLDY4Ljk0LTQuMTYsOTQuNzItMzAuMzksOTcuMjItOTguODgsLjA1LTEuNDMsLjE1LTIuODcsLjE1LTQuMy0uMDgtMTQ3LjktLjE0LTI5NS43OS0uMzMtNDQzLjY5LS4wMS0xMC4wNC0xLjM2LTIwLjA3LTEuNDktMzAuMTEtLjQxLTMyLjg1LTMxLjQ2LTY4Ljc4LTY5LjU0LTY4LjY5LTE1Ljc3LC4wNC0zMS41My0yLjEtNDcuMzEtMy4wNy0zNi4wNC0yLjIxLTQzLjc3LDQuODEtNDMuODIsNDAuNzUtLjEzLDkzLjMzLS4wNCwxODYuNjctLjA0LDI4MC4wMVoiLz48cGF0aCBkPSJNNzg5Mi40OSwxNDYyLjY3YzAtMjg4LjY1LC4xMi01NzcuMy0uMDgtODY1Ljk1LS4wNS03Ni4wNCwxMy4xNC0xNTAuMDEsMzYuMzctMjIxLjkyLDYwLjEzLTE4Ni4xNCwyMzEuMjUtMjk4LjExLDQxMi44Ni0zNDIuOTUsMTc5LjExLTQ0LjIyLDM2MS40MS0yOS44NCw1NDEuNjUtNC40NSwxODIuNjYsMjUuNzMsMzI0LjU1LDE0MC40NSw0MDkuNTMsMjk4Ljc0LDgxLjc3LDE1Mi4zMyw2NC4wNSwzMzQuMTYsNjQuMTcsNTAwLjY3LC4zMyw0NTYuNjgsLjg1LDkxMy4zNi0uNDcsMTM3MC4wNC0uMjMsODAuOTMtNC44MSwxNjIuMzYtMTUuMDUsMjQyLjU3LTIxLjYsMTY5LjEyLTEyNi41MiwzMDguMjgtMjc1LjA5LDM4OC41MS0xODMuODIsOTkuMjctNDEzLjIsOTUuOTYtNjE2LjMyLDgyLjMtMTU4LjY4LTEwLjY3LTMyMC4xNS03OC4wNy00MjcuMzMtMTk3LjYxLTkyLjY0LTEwMy4zMy0xMzAuMzItMjQ3LjY4LTEzMC4zNi0zODMuOTktLjA4LTI2OS45OC0uNzQtNTM5Ljk3LTEuMTctODA5Ljk1LS4wMy0xOC42NywwLTM3LjM0LDAtNTYuMDFoMS4yOFptNjQ3LjU1LTMuODNjMCwyNTYuOTQtLjA3LDUxMy44OSwuMTIsNzcwLjgzLC4wMiwyNC4zOCwxLjI0LDQ4Ljc4LDIuNjMsNzMuMTQsMS42NywyOS4zNywxNS45OCw1Ni41OSw0MSw2Ni4xNCw1Ni40MSwyMS41NCwxMDkuNDcsMS45MiwxMTYuODQtNjcuNDIsMS44OS0xNy44LDIuMjItMzUuODMsMi4yMy01My43NSwuMS01MjMuOTQsLjEyLTEwNDcuODctLjEyLTE1NzEuODEsMC0yMi4xOS0xLjM1LTQ0LjUzLTQuMTgtNjYuNTMtNS4wNC0zOS4yNi01NS4zNS03MS40OC05Mi4xMy02MC4xNy00Mi45LDEzLjE5LTYyLjI3LDM3Ljc5LTY0LjI0LDgyLjgyLTEuMTksMjcuMjQtMi4wNSw1NC41MS0yLjA2LDgxLjc3LS4xNSwyNDguMzMtLjA5LDQ5Ni42Ni0uMDksNzQ0Ljk5WiIvPjxwYXRoIGQ9Ik00MDQxLjk1LDI4ODcuODRjLTkyLjcxLDAtMTg1LjQxLC4wNy0yNzguMTItLjAzLTI5LjI3LS4wMy0zMS45My0zLjItMzMuODQtMzEuNDgtOC42LTEyNi43MS0xNy42My0yNTMuMzktMjYuMTMtMzgwLjExLTEuMDgtMTYuMTEtOC4yNi0yNS41MS0yMy45OS0yOC4xOC03LjA2LTEuMi0xNC4yNC0yLjMtMjEuMzctMi4zMS04MC40OS0uMTYtMTYwLjk4LS40Mi0yNDEuNDcsLjAzLTM3LjEsLjIxLTQzLjc3LDYuMjMtNDYuMDQsNDMuMTUtNC4yMiw2OC43OC02LjM1LDEzNy42OS0xMS4xLDIwNi40Mi0zLjgxLDU1LjEtMTAuNzYsMTA5Ljk4LTE1LjIxLDE2NS4wNS0xLjYxLDE5LjkyLTEwLjU0LDI3LjgyLTMwLjA5LDI3LjU5LTQ1LjI3LS41My05MC41NS0uMTMtMTM1LjgyLS4xMy0xNDAuODYsMC0yODEuNzEsLjA0LTQyMi41Ny0uMDMtMzQuOTctLjAyLTM4LjI1LTIuNjctMzUuMi0zNi43NCwxNS4yMS0xNzAuMDMsMzEuMzgtMzM5Ljk5LDQ2LjM2LTUxMC4wNCw1LjQ4LTYyLjE5LDcuMTYtMTI0LjczLDEzLjA3LTE4Ni44OCwxMi43Ni0xMzQuMjUsMjguMzItMjY4LjI0LDQwLjUzLTQwMi41NCwxNC4wMy0xNTQuMzMsMjQuNy0zMDguOTcsMzguNjctNDYzLjMxLDExLjc3LTEzMCwyNy4zNS0yNTkuNjUsMzkuMTQtMzg5LjY1LDEzLjkzLTE1My42MiwyNC42MS0zMDcuNTQsMzguNTYtNDYxLjE2LDExLjAzLTEyMS40MiwyNC42NS0yNDIuNjEsMzcuNjMtMzYzLjg1LDMuMDYtMjguNjEsMTEuNjctMzUuNDIsNDAuNzMtMzUuNDMsMzQ3LjExLS4wNyw2OTQuMjItLjA3LDEwNDEuMzMsMCwzMi4zLDAsNDEuMzQsNy4wMyw0NC40NCwzOS4yMyw3LjQzLDc3LjExLDEyLjk4LDE1NC40MSwyMC40NSwyMzEuNTEsMTMuNDIsMTM4LjUyLDI4LjI3LDI3Ni45LDQxLjM2LDQxNS40NSw2LjQxLDY3Ljg2LDkuNjEsMTM2LjAyLDE1LjM0LDIwMy45NSw4LjE0LDk2LjUxLDE3LjI1LDE5Mi45MywyNS45NiwyODkuMzksOC41OSw5NS4wMiwxNy4yOSwxOTAuMDQsMjUuNzcsMjg1LjA3LDcuMDgsNzkuMzEsMTMuMzEsMTU4LjcsMjAuOTgsMjM3Ljk1LDEzLjU0LDEzOS45NCwyOC40NiwyNzkuNzUsNDEuNjYsNDE5LjczLDYuMjcsNjYuNDMsOS40NywxMzMuMTQsMTQuODcsMTk5LjY2LDYuMzcsNzguNjQsMTMuNDYsMTU3LjIzLDIwLjUxLDIzNS44Miw3LjY4LDg1LjczLDE2LjExLDE3MS40LDIzLjI3LDI1Ny4xOCwyLjU3LDMwLjgxLTIuMDYsMzQuNi0zMy42OSwzNC42NC05MS45OSwuMTItMTgzLjk3LC4wNC0yNzUuOTYsLjA1Wm0tNTA1Ljk3LTk4OC40NmMyNy4zMSwwLDU0LjYyLC4wOCw4MS45My0uMDIsMjguNC0uMSwzOC4wMS04Ljg3LDM3LjQxLTM2Ljk0LDQuNS00LjUtODEuNTMtMTAxNC42LTg0LjQtMTA2NC43Ni0xLjI1LTIxLjgzLTE1LjY2LTYyLjc5LTMyLjA0LTYzLjU3LTE0Ljk4LS43MS0yNy44Niw0MC42LTMwLjc0LDYxLjY3LTEuNDYsMTAuNjUtODguNzgsMTA2OS41Ny04OC43OCwxMDY3LjAzLS42MywyOS44OSw3LjE3LDM2LjUxLDM2Ljg1LDM2LjU5LDI2LjU5LC4wNyw1My4xOCwuMDIsNzkuNzcsLjAxWiIvPjxwYXRoIGQ9Ik02Mjg4LjM3LDE0NjIuNjdjMC0yODkuMzMsLjExLTU3OC42Ni0uMDgtODY3Ljk4LS4wOC0xMjAuMTYsMzAuMTEtMjUyLjgxLDEwNC41LTM1MC4wNiw3Mi45MS05NS4zMSwxNjUuNDktMTU3Ljk0LDI3OC4xNC0xOTYuODEsMTk4Ljc4LTY4LjU5LDQwNC4wNC01MS4yOSw2MDcuOTEtMjIuNjYsMjkyLjQxLDQxLjA3LDQ2NS45LDI5OS4wMyw0NjkuODIsNTc5LjQ3LDMuMzcsMjQxLjE1LDMuMjEsNDgyLjM1LDQuMjcsNzIzLjUyLC4xMiwyNi4zNS05LjE5LDM0LjA1LTQwLjQyLDM0LjA4LTE0MC44NCwuMTUtMjgxLjY4LC4wOC00MjIuNTIsLjA3LTUxLjAyLDAtMTAyLjA0LC4zMS0xNTMuMDUtLjI1LTM0Ljc1LS4zOC0zOC4wNi00LjI1LTM4LjA2LTM4LjU3LS4wMi0yMTAuMzYsLjA4LTQyMC43Mi0uMTUtNjMxLjA4LS4wMy0yNS4wOS0yLjEzLTUwLjE3LTIuNzctNzUuMjctMS4xNy00NS42NC00NC4wNy03Mi4xOC03OS4xMS03Mi42OC00MC40LS41Ny03NS42NSwzNC45NC03OC4yNiw3Ni42NC0xLjU3LDI1LjA2LTIuNTUsNTAuMjEtMi41Niw3NS4zMi0uMTQsNTEwLjQ2LS4xNCwxMDIwLjkyLS4wMiwxNTMxLjM4LDAsMjMuNjgsLjk3LDQ3LjM3LDIuMTQsNzEuMDMsMy42Myw3My4zLDYwLjQ3LDkzLjc2LDExOC43Niw3MS44NSwxOS42Ny03LjM5LDM1LjI3LTI1LjU4LDM3LjMxLTQ5LjIsMi40Ni0yOC41Nyw0LjM5LTU3LjI4LDQuNDQtODUuOTQsLjM2LTIwOC45MiwuMTktNDE3Ljg0LC4yMS02MjYuNzcsMC00OS41OCw2LjY0LTU2LjUsNTUuNDktNTYuNTIsMTgzLjI0LS4wOSwzNjYuNDctLjA3LDU0OS43MSwwLDM1Ljk3LC4wMSw0OC45MiwxMy4wNCw0OC45NCw0OS40OSwuMDUsMTUwLjEzLC42NiwzMDAuMjUsLjM2LDQ1MC4zOC0uMjgsMTQxLjIsNy45OCwyODguMzYtMjMuMyw0MjYuOTktMjUuNywxMTMuODktODMuNTksMjE1Ljg1LTE3MC4yNywyOTQuMjUtMjYuNjQsMjQuMS01OS4wMSw0Mi43NC05MC44NSw2MC4wOS0xMTkuNTQsNjUuMTItMjUwLjYzLDc5LjY3LTM4My44Niw4OC4wNC0xOTIuMDIsMTIuMDctNDI1LjgtMTAuMzMtNTg0LjQyLTEyOC43MS0xNzEuMTItMTI3LjcxLTIxMi4wNy0zMzIuMTYtMjEzLjA2LTUzMy4xOC0xLjMxLTI2NS42My0uNDgtNTMxLjI3LS40OC03OTYuOWgxLjI1WiIvPjxwYXRoIGQ9Ik05NDk3LjgsMTQ2Ni4xN2MwLTQ1OS41MywwLTkxOS4wNiwwLTEzNzguNTksMC00NC4xNCw1LjMyLTQ5LjQyLDQ5Ljc3LTQ5LjQyLDMwNi4xNC0uMDEsNjEyLjI4LDAsOTE4LjQyLDAsNS45NiwwLDExLjkyLS4xMSwxNy44NywuMTIsMjAuNjcsLjgzLDM3LjA1LDE3Ljc4LDM3LjA5LDM4LjQ3LC4xNiwxMDkuMTQsLjA4LDIxOC4yOCwuMDgsMzI3LjQxLDAsNDMuOCwuMjMsODcuNi0uMTEsMTMxLjQtLjI5LDM3LjM1LTguNjksNDUuNDctNDUuNjQsNDUuNDgtOTYuMywuMDMtMTkyLjYtLjA0LTI4OC44OSwuMDQtMzIuNjksLjAzLTM5LjY1LDYuNjItMzkuNjcsMzguODktLjEzLDE3Ny4zNS0uMTIsMzU0LjcsMCw1MzIuMDUsLjAyLDI3LjQ5LDUuMjQsMzIuNDcsMzMuMTIsMzIuNSw5OS4xNywuMTIsMTk4LjM0LDAsMjk3LjUyLC4wOCwzMS40OSwuMDMsMzQuMzQsMi45NSwzNC4zNSwzNC43MSwuMDQsMTUxLjUsLjAxLDMwMywwLDQ1NC41LDAsNS43NC0uMDQsMTEuNDktLjI5LDE3LjIzLTEuMjIsMjcuODMtNC4zMywzMS4wMy0zMS43NywzMS4wOS01Ni43NywuMTMtMTEzLjU1LC4wMy0xNzAuMzIsLjA0LTQzLjg0LDAtODcuNjctLjE5LTEzMS41MSwuMS0yMy44OSwuMTUtMzAuOTksNi44Ny0zMS4wMSwzMC45Ni0uMTcsMTc4LjctLjA1LDM1Ny40MSwuMDMsNTM2LjExLDAsNi4xNSwuMzUsMTYuMjIsLjgxLDIyLjM2LDIuMzYsMzEuNTIsNS4wMywzNC42OSwzNS4yNiwzNC43Miw5Ny43MywuMDksMTk1LjQ3LDAsMjkzLjIxLC4wNiw0MC44NywuMDMsNDQuOTEsNC4wNSw0NC45Miw0My44MSwuMDEsMTUzLjY1LC4wMywzMDcuMzEtLjAyLDQ2MC45NiwwLDMwLjI2LTUuNTMsMzYuMzktMzYuNTYsMzYuNDEtMzE3LjY0LC4xOS02MzUuMjgsLjE4LTk1Mi45MiwuMDQtMjkuMTYtLjAxLTMzLjcxLTUuNDQtMzMuNzItMzYuNDgtLjAyLTQ2MS42OC0uMDItOTIzLjM3LS4wMi0xMzg1LjA1WiIvPjxwYXRoIGQ9Ik0xNjAzLjY4LDE0NjUuNjNjMC00NTkuNSwwLTkxOSwwLTEzNzguNSwwLTQzLjM0LDUuNS00OC45Niw0OC4wNi00OC45NywxODEuOC0uMDIsMzYzLjYxLDAsNTQ1LjQxLDAsMi44NywwLDUuNzUsMCw4LjYyLC4wMiw0My40NSwuMzgsNDYuNzMsMy42LDQ2LjczLDQ2LjM3LDAsNzI4Ljc0LDAsMTQ1Ny40NywuMDcsMjE4Ni4yMSwwLDE1Ljc4LDEuMzYsMzEuNTYsMS4zNSw0Ny4zNC0uMDIsMjEuMiwxMC41NCwyOC42OCwzMS4xLDI4LjU4LDEwNi4zNS0uNDksMjEyLjctLjIzLDMxOS4wNS0uMjEsNi40NywwLDE0LjI2LTIuMDcsMTkuMDksLjc5LDcuNTQsNC40NywxNS4wNywxMS4zNiwxOC44MywxOS4wNywzLjEzLDYuNDIsLjkzLDE1LjQ5LC45MywyMy4zOCwuMDIsMTUzLjY1LC4wMywzMDcuMjksMCw0NjAuOTQsMCwzNS4xOC0xLjg5LDM3LjE4LTM2LjA0LDM3LjE4LTMyMC40OSwuMDMtNjQwLjk5LC4wMy05NjEuNDgtLjAxLTM4Ljk2LDAtNDEuNzItMi44Ni00MS43Mi00MS41MiwwLTQ2MC4yMiwwLTkyMC40MywwLTEzODAuNjVaIi8+PC9nPjwvZz48L3N2Zz4K" style="height:20px;">
+        <p>Considered furniture and objects for a slower kind of home. Designed in small batches, made to be lived with for years.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+          <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 17c1-3 2-8 2-8"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="new-in.html">New In</a>
+        <a href="living.html">Living</a>
+        <a href="bedroom.html">Bedroom</a>
+        <a href="dining.html">Dining</a>
+        <a href="sale.html">Sale</a>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <a href="customer-care.html">Contact Us</a>
+        <a href="customer-care.html">Delivery</a>
+        <a href="customer-care.html">Returns</a>
+        <a href="trade-program.html">Trade Program</a>
+        <a href="track-order.html">Track an Order</a>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <a href="about.html">Our Story</a>
+        <a href="designers.html">Designers</a>
+        <a href="#">Sustainability</a>
+        <a href="#">Careers</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <ul class="footer-legal">
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms &amp; Conditions</a></li>
+        <li><a href="#">Accessibility</a></li>
+      </ul>
+      <div class="payment-icons">
+        <span>VISA</span><span>MC</span><span>AMEX</span><span>PYPL</span><span>BTC</span><span>ETH</span><span>USDC</span>
+      </div>
+    </div>
+    <p class="copyright">&copy; 2026 Blancoe. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
