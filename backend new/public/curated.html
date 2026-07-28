@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curated Collection — Blancoe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Work+Sans:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#111111;
+    --paper:#ffffff;
+    --cream:#f7f5ef;
+    --mute:#9a9a9a;
+    --line: rgba(0,0,0,0.15);
+    --scarlet:#fd342c;
+    --magenta:#fc3ba4;
+    
+    --display:'Archivo', sans-serif;
+    --body:'Work Sans', sans-serif;
+    --serif:'Instrument Serif', serif;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--paper); color:var(--ink); font-family:var(--body); -webkit-font-smoothing:antialiased; overflow-x:hidden;}
+  img{max-width:100%; display:block; object-fit:cover;}
+  a{color:inherit; text-decoration:none;}
+  button{font-family:inherit; cursor:pointer; background:none; border:none;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 40px;}
+  .accent{font-family:var(--serif); font-style:italic; font-weight:400;}
+
+  /* ---------- Placeholder media ---------- */
+  .ph{
+    width:100%; height:100%; min-height:100%;
+    background:
+      repeating-linear-gradient(45deg, #eeece4, #eeece4 10px, #f6f4ee 10px, #f6f4ee 20px);
+    border:1px dashed #b9b6ab;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    padding:10px;
+  }
+  .ph span{
+    font-family:var(--display); font-weight:600; font-size:10px; letter-spacing:.5px; text-transform:uppercase;
+    color:#8b877a; background:rgba(255,255,255,.85); padding:5px 9px; border-radius:4px; line-height:1.4;
+  }
+
+  /* ---------- Promo banner ---------- */
+  .promo{
+    background:linear-gradient(90deg, var(--scarlet) 0%, var(--magenta) 100%);
+    color:#fff; text-align:center; padding:9px 0;
+    font-family:var(--display); font-weight:600; font-size:12px; letter-spacing:1px; text-transform:uppercase;
+  }
+
+  /* ---------- Nav ---------- */
+  header{border-bottom:1px solid var(--line); position:sticky; top:0; background:#fff; z-index:50;}
+  nav.wrap{display:flex; align-items:center; justify-content:space-between; height:78px; gap:20px;}
+  .nav-left, .nav-right{display:flex; align-items:center; gap:26px; flex:1;}
+  .nav-right{justify-content:flex-end;}
+  .nav-left a, .nav-right a.txt{
+    font-family:var(--display); font-weight:600; font-size:14px; letter-spacing:.3px; text-transform:uppercase;
+  }
+  .nav-right a.gazette{font-family:var(--serif); font-style:italic; font-weight:400; font-size:20px; text-transform:none; letter-spacing:0;}
+  .logo{display:inline-flex; align-items:center; white-space:nowrap;}
+  .logo-img{height:26px; width:auto; display:block;}
+  .icon-btn svg{width:18px; height:18px; stroke:var(--ink); fill:none; stroke-width:1.6;}
+  .menu-toggle{display:none; flex-direction:column; gap:5px; width:22px;}
+  .menu-toggle span{height:2px; background:var(--ink); width:100%; display:block;}
+
+  .section{padding:90px 0;}
+
+  /* ---------- Collection intro: image | text | pill ---------- */
+  .collection-intro{
+    display:grid; grid-template-columns: 1.25fr 1fr 1fr; gap:50px; align-items:center;
+    padding:70px 40px 100px; max-width:var(--maxw); margin:0 auto;
+  }
+  .collection-intro .hero-media{aspect-ratio:767/1150; background:#eee;}
+  .collection-intro h1{
+    font-family:var(--display); font-weight:800; font-size:clamp(30px,4vw,50px);
+    text-transform:uppercase; letter-spacing:-2px; line-height:1.02; margin-bottom:26px;
+  }
+  .collection-intro .intro-copy p{font-weight:300; font-size:14.5px; line-height:1.9; letter-spacing:.4px; color:#333;}
+  .collection-intro .pill-media{border-radius:50%; aspect-ratio:1/1.05; background:#eee;}
+
+  /* ---------- Product grid ---------- */
+  .grid-new{display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
+  .product{position:relative;}
+  .product-frame{
+    position:relative; border:1px solid var(--line); overflow:hidden;
+    aspect-ratio:1/1; background:#fff; padding:18px; box-sizing:border-box;
+  }
+  .product-frame .ph{border:none;}
+  .product-frame img{width:100%; height:100%; object-fit:contain; display:block;}
+  .wish{position:absolute; bottom:10px; right:10px; width:20px; height:20px; display:flex; align-items:center; justify-content:center;}
+  .wish svg{width:15px; height:15px; stroke:var(--ink); fill:none; stroke-width:1.4;}
+  .product-info{margin-top:10px; display:flex; justify-content:space-between; align-items:flex-start; gap:8px;}
+  .product-brand{font-family:var(--display); font-weight:700; font-size:11px; letter-spacing:.3px; text-transform:uppercase;}
+  .product-name{font-weight:300; font-size:12px; color:#555; margin-top:2px;}
+  .price{font-size:12px; text-align:right; white-space:nowrap; padding-top:1px;}
+
+  /* ---------- Quote cell (spans 2 grid columns within the product grid) ---------- */
+  .quote-cell{grid-column: span 2; display:flex; align-items:center;}
+  .quote-cell blockquote{
+    font-family:var(--display); font-weight:800; font-size:clamp(22px,2.6vw,32px);
+    text-transform:uppercase; letter-spacing:-1.5px; line-height:1.15;
+  }
+
+  /* ---------- Full-width pill banner ---------- */
+  .pill-banner{max-width:var(--maxw); margin:0 auto;}
+  .pill-banner .media{border-radius:410px; overflow:hidden; aspect-ratio:1555/818; background:#eee;}
+
+  /* ---------- Split block (tall image + 2x2 products) ---------- */
+  .split-row{display:grid; grid-template-columns: 1fr 1fr 1fr; gap:22px; align-items:start;}
+  .split-row .tall-media{aspect-ratio:767/1041; background:#eee; grid-row: span 2;}
+  .split-row .product{grid-column: span 1;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--cream); border-top:1px solid var(--ink); margin-top:0;}
+  .footer-inner{padding:80px 0 0;}
+  .footer-top{display:grid; grid-template-columns: repeat(4, 1fr) 1.5fr; gap:36px; padding-bottom:60px;}
+  .footer-col h4{font-family:var(--display); font-weight:700; font-size:13px; letter-spacing:.6px; text-transform:uppercase; margin-bottom:20px;}
+  .footer-col a, .footer-col p.line{display:block; font-weight:300; font-size:13px; color:#444; margin-bottom:11px;}
+  .footer-col a:hover{color:#000; text-decoration:underline;}
+  .newsletter p{font-weight:300; font-size:13px; line-height:1.6; color:#333; margin-bottom:18px; max-width:260px;}
+  .sub-form{display:flex; align-items:center; border:1px solid var(--ink); border-radius:30px; padding:5px 5px 5px 20px; max-width:320px;}
+  .sub-form input{border:none; background:none; outline:none; font-family:var(--body); font-size:13px; flex:1; color:var(--ink);}
+  .sub-form input::placeholder{color:var(--mute);}
+  .sub-form button{width:34px; height:34px; border-radius:50%; background:var(--ink); display:flex; align-items:center; justify-content:center; flex:none;}
+  .sub-form button svg{width:14px; height:14px; stroke:#fff; fill:none; stroke-width:2;}
+  .footer-rule{border-top:1px solid var(--ink); padding:22px 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;}
+  .legal-links{display:flex; gap:26px; flex-wrap:wrap; list-style:none;}
+  .legal-links a{font-weight:300; font-size:12px; color:#444;}
+  .legal-links a:hover{color:#000;}
+  .copyright{font-weight:300; font-size:11px; color:#555;}
+
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1; transform:none; transition:none;}}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:980px){
+    .collection-intro{grid-template-columns:1fr; text-align:center;}
+    .collection-intro .pill-media{max-width:280px; margin:0 auto;}
+    .quote-cell{grid-column:1/-1; padding:20px 0;}
+    .split-row{grid-template-columns:1fr 1fr;}
+    .split-row .tall-media{grid-column:1/-1; grid-row:auto; aspect-ratio:16/9;}
+    .footer-top{grid-template-columns:1fr 1fr; row-gap:44px;}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 22px;}
+    .nav-left, .nav-right{display:none;}
+    .menu-toggle{display:flex;}
+    .grid-new{grid-template-columns:repeat(2,1fr);}
+    .quote-cell{grid-column:1/-1;}
+    .collection-intro{padding-left:22px; padding-right:22px;}
+  }
+  @media (max-width:520px){
+    .grid-new{grid-template-columns:1fr;}
+    .split-row{grid-template-columns:1fr;}
+    .section{padding:60px 0;}
+    .footer-top{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="promo">10% Off Your First Order</div>
+
+<header>
+  <nav class="wrap">
+    <div class="nav-left">
+      <a href="index.html">Home</a>
+      <a href="brand.html">Women</a>
+      <a href="#">Accessories</a>
+      <a href="#">Art</a>
+      <a href="#">Decor</a>
+    </div>
+    <a href="index.html" class="logo"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIGlkPSJMYXllcl8yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDUyMS4xMSAyOTI0LjM3Ij48ZyBpZD0iTGF5ZXJfMS0yIj48Zz48cGF0aCBkPSJNNDQ1MC4xMiwxNDY1LjMzYzAtNDU4LjEyLDAtOTE2LjI0LC4wMS0xMzc0LjM2LDAtOC42MS0uNTItMTcuMzIsLjUxLTI1LjgyLDEuODctMTUuMzUsMTAuODktMjQuNjgsMjYuNDctMjYuNSw3LjEtLjgzLDE0LjM1LS40OCwyMS41NC0uNDgsMjM4LjYtLjAyLDQ3Ny4yMS0uMDMsNzE1LjgxLDAsNDAuMDQsMCw1MC4zNCw4LjE2LDU4LjI3LDQ3LjQzLDIuODQsMTQuMDQsMy45OCwyOC40Miw2LjE0LDQyLjYyLDE1LjI4LDEwMC42LDMwLjY3LDIwMS4xOCw0NS44OSwzMDEuNzksMi41OCwxNy4wMyw0LjE1LDM0LjIsNi43Niw1MS4yMiwxNC45OCw5Ny43NSwzMC4xOSwxOTUuNDcsNDUuMiwyOTMuMjEsMi41LDE2LjMxLDQuMTUsMzIuNzUsNi42NSw0OS4wNiwxNC44OCw5Ny4wMywyOS45NSwxOTQuMDMsNDQuODEsMjkxLjA2LDIuNzEsMTcuNzMsNC4zOCwzNS42Miw3LjExLDUzLjM1LDE0LjgzLDk2LjMyLDI5LjkxLDE5Mi42LDQ0Ljc0LDI4OC45MiwyLjYyLDE3LjAyLDQuNCwzNC4xNiw2Ljc1LDUxLjIzLDExLjI2LDgxLjY2LDIyLjQzLDE2My4zMywzNC4wNSwyNDQuOTQsMS42MSwxMS4yOSwzLjAyLDIzLjk5LDkuMTQsMzIuODUsNS41OSw4LjA4LDE3LjQ2LDExLjgyLDI2LjU2LDE3LjQ4LDUuMDMtOC40NSwxNC42OC0xNy4wNCwxNC40MS0yNS4zMS0zLjk2LTEyNS41NS05LjIxLTI1MS4wNS0xNC4xNS0zNzYuNTctLjU2LTE0LjM0LTEuNDgtMjguNjgtMS40OS00My4wMi0uMDgtNDIyLjk0LS4wNy04NDUuODgtLjA2LTEyNjguODIsMC00Mi4yMSw5LjI3LTUxLjM5LDUyLjI2LTUxLjQsMTYzLjg2LS4wNSwzMjcuNzItLjAyLDQ5MS41OC0uMDIsNC4zMSwwLDguNjMtLjA1LDEyLjk0LC4xLDM3LjcsMS4zLDQ1LjI5LDguOTksNDUuMjksNDYuMTMsLjAxLDg2Mi4zOSwwLDE3MjQuNzksMCwyNTg3LjE4LDAsNjEuMDQtLjgzLDEyMi4wOSwuNDIsMTgzLjEsLjQ2LDIyLjM4LTguMTQsMzEuOTEtMjkuNTIsMzIuMTgtMTAuMDUsLjEzLTIwLjEsLjk0LTMwLjE0LC45NS0yNDEuNDgsLjA2LTQ4Mi45NiwuMDYtNzI0LjQ0LC4wNS0zNi4yNSwwLTM2LjUyLS41MS00Mi4xNC0zNi4wNy0xNS40My05Ny43LTMxLjE4LTE5NS4zNC00Ni41OS0yOTMuMDQtMTQuNzMtOTMuNDItMjkuMjQtMTg2Ljg4LTQzLjcyLTI4MC4zNS0yLjY0LTE3LjAyLTQuMzktMzQuMTctNy01MS4xOS0xNC45OC05Ny43My0zMC4xNS0xOTUuNDMtNDUuMTEtMjkzLjE2LTIuNS0xNi4zMS00LTMyLjc4LTYuNDktNDkuMDktMTQuOTYtOTcuNzQtMzAuMTMtMTk1LjQ0LTQ1LjA3LTI5My4xOS0yLjcxLTE3LjczLTQuMjctMzUuNjMtNy01My4zNS0xNC44MS05Ni4zMi0zMC4xMS0xOTIuNTctNDQuNTctMjg4Ljk0LTQuNDctMjkuNzgtNi40Mi01OS45NC0xMC40NS04OS44LTEuMi04Ljg5LTMuMTctMTkuOTMtOS4wNy0yNS4zMS01LjctNS4yLTE4Ljk3LTguMzYtMjUuMTQtNS4xNi02LjgzLDMuNTQtMTMuMjksMTUuMzgtMTMuMTYsMjMuNSwuNjcsNDMuMDQsMy40Niw4Ni4wNCw1LjUzLDEyOS4wNiw0LjM4LDkxLjAzLDEyLjI4LDE4Mi4wNSwxMi41NiwyNzMuMDksMS4zNCw0MzEuNTUsLjYxLDg2My4xMSwuNiwxMjk0LjY2LDAsMzUuMjgtMS4yOCwzNy43OC0zNS41LDM3Ljg4LTE3Ni43OSwuNDktMzUzLjU5LC40NS01MzAuMzksLjIyLTI2LjQyLS4wMy0zMC44Mi02LjE3LTMwLjgyLTM3LjEzLS4wMi00NjEuNzEtLjAxLTkyMy40My0uMDEtMTM4NS4xNFoiLz48cGF0aCBkPSJNMCwxNDY1LjI5QzAsMTAwNS43NywwLDU0Ni4yNCwwLDg2LjcxYzAtNDIuODUsNS42OC00OC41NSw0OC40OC00OC41NSwyNjguMDUtLjAyLDUzNi4xLS44OCw4MDQuMTUsLjU1LDIwOS4xNywxLjEyLDQ0Ny44LDIwLjIzLDUzOC4yNCwyNDMuNjUsNDUuOTYsMTEzLjU0LDU1LjE2LDIzNy4wNCw1Ny40MywzNTguMjcsMi4zMSwxMjMuNjUsMi44MywyNDcuNjEtLjU3LDM3MS4yNC0xLjkzLDcwLjEtNy42MSwxNDQuNzYtMzQuMDYsMjExLjU4LTI5LjYsNzQuOC04Ni41OSwxMjYuOTItMTU1LjA1LDE2Ni43OS0xOS44NiwxMS41Ny0yMC44OCwzOS44LTIuMDUsNTQuNjksMjEuMzIsMTYuODcsNDMuNjEsMzIuNSw2NS4zNCw0OC44NywxMDYuNDUsODAuMjIsMTUxLjgsMjIyLjMxLDE1Mi45NywzNTEuMjEsMS41NCwxNzAuMzUtLjk3LDM0MS4yNy00LjkxLDUxMS42OC00LjY2LDIwMC45NS03OC4xOCw0NTAuODEtMzAzLjYxLDUwMC43Ny05MS4zMSwyMC4yNC0xODMuNjMsMzEuMDktMjc3LjYzLDMwLjY5LTI4My4xNC0xLjItNTY2LjI4LS4zNS04NDkuNDItLjM4LTM1LjcyLDAtMzkuMy0zLjgtMzkuMy0zOS42MkMwLDIzODcuMjEsMCwxOTI2LjI1LDAsMTQ2NS4yOVptNjQ4LjY2LDUyOS4zNGMuMDgsMTAxLjU0LC40MSwyMDMuMDgsLjk5LDMwNC42MiwuMDgsMTMuNywxLjUxLDI5Ljg5LDEzLjMxLDM2Ljg2LDYuOTUsNC4xMSwzMy4yOSw1LjA0LDQxLjMzLDQuMjgsMjguNDctMi42OSw0My40My02LjYzLDcxLjI0LTEzLjMsMzIuMDUtNy42OSwzOC4xOS0zOC43MSwzOS43Ni03MC4yOCw4LjYzLTE3My44MS00LjQxLTUyMy44OS01LjQzLTUzOC43NC0yLjE0LTMxLjA3LTIwLjkyLTUwLjY4LTQzLjY5LTUzLjU5LTQwLjQ3LTUuMTctOTcuNi0xNS40LTExMC45NC0yLjA2LTguMjMsOC4yMy02LjA2LDIyLjMyLTYuMSwzMy45Ni0uMzksOTkuNDItLjU1LDE5OC44My0uNDYsMjk4LjI1Wm0uMTktMTA5Mi4zM2MwLDkxLjktLjEzLDE4My44LC4wNSwyNzUuNywuMSw0OS4zOSw0LjczLDUzLjY1LDU0LjM0LDUyLjU5LDMuNTktLjA4LDcuMTktLjEsMTAuNzctLjMxLDY4Ljk0LTQuMTYsOTQuNzItMzAuMzksOTcuMjItOTguODgsLjA1LTEuNDMsLjE1LTIuODcsLjE1LTQuMy0uMDgtMTQ3LjktLjE0LTI5NS43OS0uMzMtNDQzLjY5LS4wMS0xMC4wNC0xLjM2LTIwLjA3LTEuNDktMzAuMTEtLjQxLTMyLjg1LTMxLjQ2LTY4Ljc4LTY5LjU0LTY4LjY5LTE1Ljc3LC4wNC0zMS41My0yLjEtNDcuMzEtMy4wNy0zNi4wNC0yLjIxLTQzLjc3LDQuODEtNDMuODIsNDAuNzUtLjEzLDkzLjMzLS4wNCwxODYuNjctLjA0LDI4MC4wMVoiLz48cGF0aCBkPSJNNzg5Mi40OSwxNDYyLjY3YzAtMjg4LjY1LC4xMi01NzcuMy0uMDgtODY1Ljk1LS4wNS03Ni4wNCwxMy4xNC0xNTAuMDEsMzYuMzctMjIxLjkyLDYwLjEzLTE4Ni4xNCwyMzEuMjUtMjk4LjExLDQxMi44Ni0zNDIuOTUsMTc5LjExLTQ0LjIyLDM2MS40MS0yOS44NCw1NDEuNjUtNC40NSwxODIuNjYsMjUuNzMsMzI0LjU1LDE0MC40NSw0MDkuNTMsMjk4Ljc0LDgxLjc3LDE1Mi4zMyw2NC4wNSwzMzQuMTYsNjQuMTcsNTAwLjY3LC4zMyw0NTYuNjgsLjg1LDkxMy4zNi0uNDcsMTM3MC4wNC0uMjMsODAuOTMtNC44MSwxNjIuMzYtMTUuMDUsMjQyLjU3LTIxLjYsMTY5LjEyLTEyNi41MiwzMDguMjgtMjc1LjA5LDM4OC41MS0xODMuODIsOTkuMjctNDEzLjIsOTUuOTYtNjE2LjMyLDgyLjMtMTU4LjY4LTEwLjY3LTMyMC4xNS03OC4wNy00MjcuMzMtMTk3LjYxLTkyLjY0LTEwMy4zMy0xMzAuMzItMjQ3LjY4LTEzMC4zNi0zODMuOTktLjA4LTI2OS45OC0uNzQtNTM5Ljk3LTEuMTctODA5Ljk1LS4wMy0xOC42NywwLTM3LjM0LDAtNTYuMDFoMS4yOFptNjQ3LjU1LTMuODNjMCwyNTYuOTQtLjA3LDUxMy44OSwuMTIsNzcwLjgzLC4wMiwyNC4zOCwxLjI0LDQ4Ljc4LDIuNjMsNzMuMTQsMS42NywyOS4zNywxNS45OCw1Ni41OSw0MSw2Ni4xNCw1Ni40MSwyMS41NCwxMDkuNDcsMS45MiwxMTYuODQtNjcuNDIsMS44OS0xNy44LDIuMjItMzUuODMsMi4yMy01My43NSwuMS01MjMuOTQsLjEyLTEwNDcuODctLjEyLTE1NzEuODEsMC0yMi4xOS0xLjM1LTQ0LjUzLTQuMTgtNjYuNTMtNS4wNC0zOS4yNi01NS4zNS03MS40OC05Mi4xMy02MC4xNy00Mi45LDEzLjE5LTYyLjI3LDM3Ljc5LTY0LjI0LDgyLjgyLTEuMTksMjcuMjQtMi4wNSw1NC41MS0yLjA2LDgxLjc3LS4xNSwyNDguMzMtLjA5LDQ5Ni42Ni0uMDksNzQ0Ljk5WiIvPjxwYXRoIGQ9Ik00MDQxLjk1LDI4ODcuODRjLTkyLjcxLDAtMTg1LjQxLC4wNy0yNzguMTItLjAzLTI5LjI3LS4wMy0zMS45My0zLjItMzMuODQtMzEuNDgtOC42LTEyNi43MS0xNy42My0yNTMuMzktMjYuMTMtMzgwLjExLTEuMDgtMTYuMTEtOC4yNi0yNS41MS0yMy45OS0yOC4xOC03LjA2LTEuMi0xNC4yNC0yLjMtMjEuMzctMi4zMS04MC40OS0uMTYtMTYwLjk4LS40Mi0yNDEuNDcsLjAzLTM3LjEsLjIxLTQzLjc3LDYuMjMtNDYuMDQsNDMuMTUtNC4yMiw2OC43OC02LjM1LDEzNy42OS0xMS4xLDIwNi40Mi0zLjgxLDU1LjEtMTAuNzYsMTA5Ljk4LTE1LjIxLDE2NS4wNS0xLjYxLDE5LjkyLTEwLjU0LDI3LjgyLTMwLjA5LDI3LjU5LTQ1LjI3LS41My05MC41NS0uMTMtMTM1LjgyLS4xMy0xNDAuODYsMC0yODEuNzEsLjA0LTQyMi41Ny0uMDMtMzQuOTctLjAyLTM4LjI1LTIuNjctMzUuMi0zNi43NCwxNS4yMS0xNzAuMDMsMzEuMzgtMzM5Ljk5LDQ2LjM2LTUxMC4wNCw1LjQ4LTYyLjE5LDcuMTYtMTI0LjczLDEzLjA3LTE4Ni44OCwxMi43Ni0xMzQuMjUsMjguMzItMjY4LjI0LDQwLjUzLTQwMi41NCwxNC4wMy0xNTQuMzMsMjQuNy0zMDguOTcsMzguNjctNDYzLjMxLDExLjc3LTEzMCwyNy4zNS0yNTkuNjUsMzkuMTQtMzg5LjY1LDEzLjkzLTE1My42MiwyNC42MS0zMDcuNTQsMzguNTYtNDYxLjE2LDExLjAzLTEyMS40MiwyNC42NS0yNDIuNjEsMzcuNjMtMzYzLjg1LDMuMDYtMjguNjEsMTEuNjctMzUuNDIsNDAuNzMtMzUuNDMsMzQ3LjExLS4wNyw2OTQuMjItLjA3LDEwNDEuMzMsMCwzMi4zLDAsNDEuMzQsNy4wMyw0NC40NCwzOS4yMyw3LjQzLDc3LjExLDEyLjk4LDE1NC40MSwyMC40NSwyMzEuNTEsMTMuNDIsMTM4LjUyLDI4LjI3LDI3Ni45LDQxLjM2LDQxNS40NSw2LjQxLDY3Ljg2LDkuNjEsMTM2LjAyLDE1LjM0LDIwMy45NSw4LjE0LDk2LjUxLDE3LjI1LDE5Mi45MywyNS45NiwyODkuMzksOC41OSw5NS4wMiwxNy4yOSwxOTAuMDQsMjUuNzcsMjg1LjA3LDcuMDgsNzkuMzEsMTMuMzEsMTU4LjcsMjAuOTgsMjM3Ljk1LDEzLjU0LDEzOS45NCwyOC40NiwyNzkuNzUsNDEuNjYsNDE5LjczLDYuMjcsNjYuNDMsOS40NywxMzMuMTQsMTQuODcsMTk5LjY2LDYuMzcsNzguNjQsMTMuNDYsMTU3LjIzLDIwLjUxLDIzNS44Miw3LjY4LDg1LjczLDE2LjExLDE3MS40LDIzLjI3LDI1Ny4xOCwyLjU3LDMwLjgxLTIuMDYsMzQuNi0zMy42OSwzNC42NC05MS45OSwuMTItMTgzLjk3LC4wNC0yNzUuOTYsLjA1Wm0tNTA1Ljk3LTk4OC40NmMyNy4zMSwwLDU0LjYyLC4wOCw4MS45My0uMDIsMjguNC0uMSwzOC4wMS04Ljg3LDM3LjQxLTM2Ljk0LDQuNS00LjUtODEuNTMtMTAxNC42LTg0LjQtMTA2NC43Ni0xLjI1LTIxLjgzLTE1LjY2LTYyLjc5LTMyLjA0LTYzLjU3LTE0Ljk4LS43MS0yNy44Niw0MC42LTMwLjc0LDYxLjY3LTEuNDYsMTAuNjUtODguNzgsMTA2OS41Ny04OC43OCwxMDY3LjAzLS42MywyOS44OSw3LjE3LDM2LjUxLDM2Ljg1LDM2LjU5LDI2LjU5LC4wNyw1My4xOCwuMDIsNzkuNzcsLjAxWiIvPjxwYXRoIGQ9Ik02Mjg4LjM3LDE0NjIuNjdjMC0yODkuMzMsLjExLTU3OC42Ni0uMDgtODY3Ljk4LS4wOC0xMjAuMTYsMzAuMTEtMjUyLjgxLDEwNC41LTM1MC4wNiw3Mi45MS05NS4zMSwxNjUuNDktMTU3Ljk0LDI3OC4xNC0xOTYuODEsMTk4Ljc4LTY4LjU5LDQwNC4wNC01MS4yOSw2MDcuOTEtMjIuNjYsMjkyLjQxLDQxLjA3LDQ2NS45LDI5OS4wMyw0NjkuODIsNTc5LjQ3LDMuMzcsMjQxLjE1LDMuMjEsNDgyLjM1LDQuMjcsNzIzLjUyLC4xMiwyNi4zNS05LjE5LDM0LjA1LTQwLjQyLDM0LjA4LTE0MC44NCwuMTUtMjgxLjY4LC4wOC00MjIuNTIsLjA3LTUxLjAyLDAtMTAyLjA0LC4zMS0xNTMuMDUtLjI1LTM0Ljc1LS4zOC0zOC4wNi00LjI1LTM4LjA2LTM4LjU3LS4wMi0yMTAuMzYsLjA4LTQyMC43Mi0uMTUtNjMxLjA4LS4wMy0yNS4wOS0yLjEzLTUwLjE3LTIuNzctNzUuMjctMS4xNy00NS42NC00NC4wNy03Mi4xOC03OS4xMS03Mi42OC00MC40LS41Ny03NS42NSwzNC45NC03OC4yNiw3Ni42NC0xLjU3LDI1LjA2LTIuNTUsNTAuMjEtMi41Niw3NS4zMi0uMTQsNTEwLjQ2LS4xNCwxMDIwLjkyLS4wMiwxNTMxLjM4LDAsMjMuNjgsLjk3LDQ3LjM3LDIuMTQsNzEuMDMsMy42Myw3My4zLDYwLjQ3LDkzLjc2LDExOC43Niw3MS44NSwxOS42Ny03LjM5LDM1LjI3LTI1LjU4LDM3LjMxLTQ5LjIsMi40Ni0yOC41Nyw0LjM5LTU3LjI4LDQuNDQtODUuOTQsLjM2LTIwOC45MiwuMTktNDE3Ljg0LC4yMS02MjYuNzcsMC00OS41OCw2LjY0LTU2LjUsNTUuNDktNTYuNTIsMTgzLjI0LS4wOSwzNjYuNDctLjA3LDU0OS43MSwwLDM1Ljk3LC4wMSw0OC45MiwxMy4wNCw0OC45NCw0OS40OSwuMDUsMTUwLjEzLC42NiwzMDAuMjUsLjM2LDQ1MC4zOC0uMjgsMTQxLjIsNy45OCwyODguMzYtMjMuMyw0MjYuOTktMjUuNywxMTMuODktODMuNTksMjE1Ljg1LTE3MC4yNywyOTQuMjUtMjYuNjQsMjQuMS01OS4wMSw0Mi43NC05MC44NSw2MC4wOS0xMTkuNTQsNjUuMTItMjUwLjYzLDc5LjY3LTM4My44Niw4OC4wNC0xOTIuMDIsMTIuMDctNDI1LjgtMTAuMzMtNTg0LjQyLTEyOC43MS0xNzEuMTItMTI3LjcxLTIxMi4wNy0zMzIuMTYtMjEzLjA2LTUzMy4xOC0xLjMxLTI2NS42My0uNDgtNTMxLjI3LS40OC03OTYuOWgxLjI1WiIvPjxwYXRoIGQ9Ik05NDk3LjgsMTQ2Ni4xN2MwLTQ1OS41MywwLTkxOS4wNiwwLTEzNzguNTksMC00NC4xNCw1LjMyLTQ5LjQyLDQ5Ljc3LTQ5LjQyLDMwNi4xNC0uMDEsNjEyLjI4LDAsOTE4LjQyLDAsNS45NiwwLDExLjkyLS4xMSwxNy44NywuMTIsMjAuNjcsLjgzLDM3LjA1LDE3Ljc4LDM3LjA5LDM4LjQ3LC4xNiwxMDkuMTQsLjA4LDIxOC4yOCwuMDgsMzI3LjQxLDAsNDMuOCwuMjMsODcuNi0uMTEsMTMxLjQtLjI5LDM3LjM1LTguNjksNDUuNDctNDUuNjQsNDUuNDgtOTYuMywuMDMtMTkyLjYtLjA0LTI4OC44OSwuMDQtMzIuNjksLjAzLTM5LjY1LDYuNjItMzkuNjcsMzguODktLjEzLDE3Ny4zNS0uMTIsMzU0LjcsMCw1MzIuMDUsLjAyLDI3LjQ5LDUuMjQsMzIuNDcsMzMuMTIsMzIuNSw5OS4xNywuMTIsMTk4LjM0LDAsMjk3LjUyLC4wOCwzMS40OSwuMDMsMzQuMzQsMi45NSwzNC4zNSwzNC43MSwuMDQsMTUxLjUsLjAxLDMwMywwLDQ1NC41LDAsNS43NC0uMDQsMTEuNDktLjI5LDE3LjIzLTEuMjIsMjcuODMtNC4zMywzMS4wMy0zMS43NywzMS4wOS01Ni43NywuMTMtMTEzLjU1LC4wMy0xNzAuMzIsLjA0LTQzLjg0LDAtODcuNjctLjE5LTEzMS41MSwuMS0yMy44OSwuMTUtMzAuOTksNi44Ny0zMS4wMSwzMC45Ni0uMTcsMTc4LjctLjA1LDM1Ny40MSwuMDMsNTM2LjExLDAsNi4xNSwuMzUsMTYuMjIsLjgxLDIyLjM2LDIuMzYsMzEuNTIsNS4wMywzNC42OSwzNS4yNiwzNC43Miw5Ny43MywuMDksMTk1LjQ3LDAsMjkzLjIxLC4wNiw0MC44NywuMDMsNDQuOTEsNC4wNSw0NC45Miw0My44MSwuMDEsMTUzLjY1LC4wMywzMDcuMzEtLjAyLDQ2MC45NiwwLDMwLjI2LTUuNTMsMzYuMzktMzYuNTYsMzYuNDEtMzE3LjY0LC4xOS02MzUuMjgsLjE4LTk1Mi45MiwuMDQtMjkuMTYtLjAxLTMzLjcxLTUuNDQtMzMuNzItMzYuNDgtLjAyLTQ2MS42OC0uMDItOTIzLjM3LS4wMi0xMzg1LjA1WiIvPjxwYXRoIGQ9Ik0xNjAzLjY4LDE0NjUuNjNjMC00NTkuNSwwLTkxOSwwLTEzNzguNSwwLTQzLjM0LDUuNS00OC45Niw0OC4wNi00OC45NywxODEuOC0uMDIsMzYzLjYxLDAsNTQ1LjQxLDAsMi44NywwLDUuNzUsMCw4LjYyLC4wMiw0My40NSwuMzgsNDYuNzMsMy42LDQ2LjczLDQ2LjM3LDAsNzI4Ljc0LDAsMTQ1Ny40NywuMDcsMjE4Ni4yMSwwLDE1Ljc4LDEuMzYsMzEuNTYsMS4zNSw0Ny4zNC0uMDIsMjEuMiwxMC41NCwyOC42OCwzMS4xLDI4LjU4LDEwNi4zNS0uNDksMjEyLjctLjIzLDMxOS4wNS0uMjEsNi40NywwLDE0LjI2LTIuMDcsMTkuMDksLjc5LDcuNTQsNC40NywxNS4wNywxMS4zNiwxOC44MywxOS4wNywzLjEzLDYuNDIsLjkzLDE1LjQ5LC45MywyMy4zOCwuMDIsMTUzLjY1LC4wMywzMDcuMjksMCw0NjAuOTQsMCwzNS4xOC0xLjg5LDM3LjE4LTM2LjA0LDM3LjE4LTMyMC40OSwuMDMtNjQwLjk5LC4wMy05NjEuNDgtLjAxLTM4Ljk2LDAtNDEuNzItMi44Ni00MS43Mi00MS41MiwwLTQ2MC4yMiwwLTkyMC40MywwLTEzODAuNjVaIi8+PC9nPjwvZz48L3N2Zz4=" alt="Blancoe" class="logo-img"></a>
+    <div class="nav-right">
+      <a href="#" class="gazette">Gazette</a>
+      <a href="#" class="txt">Men</a>
+      <a href="#" class="txt">Search</a>
+      <a href="#" class="txt">Sign In</a>
+      <a href="#" class="icon-btn" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.3 4 6.2 4c2.1 0 3.7 1.1 4.8 2.7C12.1 5.1 13.7 4 15.8 4 19.7 4 21.6 8.1 20 11.7 19.5 12.8 12 21 12 21z"/></svg></a>
+      <a href="#" class="icon-btn" aria-label="Bag"><svg viewBox="0 0 24 24"><path d="M6 8h12l1 13H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></a>
+    </div>
+    <button class="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<!-- Collection intro: image | text | pill -->
+<section class="collection-intro reveal">
+  <div class="hero-media">
+    <div class="ph" role="img" aria-label="Lifestyle photo introducing the curated collection"><span>Lifestyle photo introducing the curated collection</span></div>
+  </div>
+  <div class="intro-copy">
+    <h1>This is a curated collection page</h1>
+    <p>A rotating edit of the pieces we keep coming back to, chosen for how they wear, not just how they photograph. Updated each season, kept small on purpose.</p>
+  </div>
+  <div class="pill-media">
+    <div class="ph" role="img" aria-label="Accent portrait"><span>Accent portrait</span></div>
+  </div>
+</section>
+
+<!-- Product grid: row 1 + 2 (8) -->
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="grid-new reveal">
+      <article class="product">
+        <div class="product-frame"><div class="ph" role="img" aria-label="Product 1"><span>Product 1</span></div><button class="wish"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.3 4 6.2 4c2.1 0 3.7 1.1 4.8 2.7C12.1 5.1 13.7 4 15.8 4 19.7 4 21.6 8.1 20 11.7 19.5 12.8 12 21 12 21z"/></svg></button></div>
+        <div class="product-info"><div><div class="product-brand">Lanvin</div><div class="product-name">Boy Wool Blazer</div></div><div class="price">1 290 $</div></div>
+      </article>
+      <article class="product">
+        <div class="product-frame"><div class="ph" role="img" aria-label="Product 2"><span>Product 2</span></div><button class="wish"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.3 4 6.2 4c2.1 0 3.7 1.1 4.8 2.7C12.1 5.1 13.7 4 15.8 4 19.7 4 21.6 8.1 20 11.7 19.5 12.8 12 21 12 21z"/></svg></button></div>
+        <div class="product-info"><div><div class="product-brand">Lanvin</div><div class="product-name">Boy Wool Blazer</div></div><div class="price">1 290 $</div></div>
+      </article>
+      <article class="product">
+        <div class="product-frame"><div class="ph" role="img" aria-label="Product 3"><span>Product 3</span></div><button class="wish"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.3 4 6.2 4c2.1 0 3.7 1.1 4.8 2.7C12.1 5.1 13.7 4 15.8 4 19.7 4 21.6 8.1 20 11.7 19.5 12.8 12 21 12 21z"/></svg></button></div>
+        <div class="product-info"><div><div class="product-brand">Lanvin</div><div class="product-name">Boy Wool Blazer</div></div><div class="price">1 290 $</div></div>
+      </article>
+      <article class="product">
+        <div class="product-frame"><div class="ph" role="img" aria-label="Product 4"><span>Product 4</span></div><button class="wish"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.3 4 6.2 4c2.1 0 3.7 1.1 4.8 2.7C12.1 5.1 13.7 4 15.8 4 19.7 4 21.6 8.1 20 11.7 19.5 12.8 12 21 12 21z"/></svg></button></div>
+        <div class="product-info"><div><div class="product-brand">Lanvin</div><div class="product-name">Boy Wool Blazer</div></div><div class="price">1 290 $</div></div>
+      </article>
+      <article class="product">
+        <div class="product-frame"><div class="ph" role="img" aria-label="Product 5"><span>Product 5</span></div><button class="wish"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.3 4 6.2 4c2.1 0 3.7 1.1 4.8 2.7C12.1 5.1 13.7 4 15.8 4 19.7 4 21.6 8.1 20 11.7 19.5 12.8 12 21 12 21z"/></svg></button></div>
+        <div class="product-info"><div><div class="product-brand">Lanvin</div><div class="product-name">Boy Wool Blazer</div></div><div class="price">1 290 $</div></div>
+      </article>
+      <article class="product">
+        <div class="product-frame"><div class="ph" role="img" aria-label="Product 6"><span>Product 6</span></div><button class="wish"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.3 4 6.2 4c2.1 0 3.7 1.1 4.8 2.7C12.1 5.1 13.7 4 15.8 4 19.7 4 21.6 8.1 20 11.7 19.5 12.8 12 21 12 21z"/></svg></button></div>
+        <div class="product-info"><div><div class="product-brand">Lanvin</div><div class="product-name">Boy Wool Blazer</div></div><div class="price">1 290 $</div></div>
+      </article>
+      <article class="product">
+        <div class="product-frame"><div class="ph" role="img" aria-label="Product 7"><span>Product 7</span></div><button class="wish"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.3 4 6.2 4c2.1 0 3.7 1.1 4.8 2.7C12.1 5.1 13.7 4 15.8 4 19.7 4 21.6 8.1 20 11.7 19.5 12.8 12 21 12 21z"/></svg></button></div>
+        <div class="product-info"><div><div class="product-brand">Lanvin</div><div class="product-name">Boy Wool Blazer</div></div><div class="price">1 290 $</div></div>
+      </article>
+      <article class="product">
+        <div class="product-frame"><div class="ph" role="img" aria-label="Product 8"><span>Product 8</span></div><button class="wish"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.3 4 6.2 4c2.1 0 3.7 1.1 4.8 2.7C12.1 5.1 13.7 4 15.8 4 19.7 4 21.6 8.1 20 11.7 19.5 12.8 12 21 12 21z"/></svg></button></div>
+        <div class="product-info"><div><div class="product-brand">Lanvin</div><div class="product-name">Boy Wool Blazer</div></div><div class="price">1 290 $</div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Product row + quote (2 products, quote spans remaining 2 columns) -->
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="grid-new reveal">
+      <article class="product">
+        <div class="product-frame"><div class="ph" role="img" aria-label="Product 9"><span>Product 9</span></div><button class="wish"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.3 4 6.2 4c2.1 0 3.7 1.1 4.8 2.7C12.1 5.1 13.7 4 15.8 4 19.7 4 21.6 8.1 20 11.7 19.5 12.8 12 21 12 21z"/></svg></button></div>
+        <div class="product-info"><div><div class="product-brand">Lanvin</div><div class="product-name">Boy Wool Blazer</div></div><div class="price">1 290 $</div></div>
+      </article>
+      <article class="product">
+        <div class="product-frame"><div class="ph" role="img" aria-label="Product 10"><span>Product 10</span></div><button class="wish"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.3 4 6.2 4c2.1 0 3.7 1.1 4.8 2.7C12.1 5.1 13.7 4 15.8 4 19.7 4 21.6 8.1 20 11.7 19.5 12.8 12 21 12 21z"/></svg></button></div>
+        <div class="product-info"><div><div class="product-brand">Lanvin</div><div class="product-name">Boy Wool Blazer</div></div><div class="price">1 290 $</div></div>
+      </article>
+      <div class="quote-cell">
+        <blockquote>"This is a cool interesting quote on the style of this selection from the curator"</blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Full-width pill banner -->
+<section class="section pill-banner reveal">
+  <div class="media">
+    <div class="ph" role="img" aria-label="Wide lookbook image of the collection"><span>Wide lookbook image of the collection</span></div>
+  </div>
+</section>
+
+<!-- Product grid: 2 more rows (8) -->
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="grid-new reveal">
+      <article class="product">
+        <div class="product-frame"><div class="ph" role="img" aria-label="Product 11"><span>Product 11</span></div><button class="wish"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.3 4 6.2 4c2.1 0 3.7 1.1 4.8 2.7C12.1 5.1 13.7 4 15.8 4 19.7 4 21.6 8.1 20 11.7 19.5 12.8 12 21 12 21z"/></svg></button></div>
+        <div class="product-info"><div><div class="product-brand">Lanvin</div><div class="product-name">Boy Wool Blazer</div></div><div class="price">1 290 $</div></div>
+      </article>
+      <article class="product">
+        <div class="product-frame"><div class="ph" role="img" aria-label="Product 12"><span>Product 12</span></div><button class="wish"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.3 4 6.2 4c2.1 0 3.7 1.1 4.8 2.7C12.1 5.1 13.7 4 15.8 4 19.7 4 21.6 8.1 20 11.7 19.5 12.8 12 21 12 21z"/></svg></button></div>
+        <div class="product-info"><div><div class="product-brand">Lanvin</div><div class="product-name">Boy Wool Blazer</div></div><div class="price">1 290 $</div></div>
+      </article>
+      <article class="product">
+        <div class="product-frame"><div class="ph" role="img" aria-label="Product 13"><span>Product 13</span></div><button class="wish"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.3 4 6.2 4c2.1 0 3.7 1.1 4.8 2.7C12.1 5.1 13.7 4 15.8 4 19.7 4 21.6 8.1 20 11.7 19.5 12.8 12 21 12 21z"/></svg></button></div>
+        <div class="product-info"><div><div class="product-brand">Lanvin</div><div class="product-name">Boy Wool Blazer</div></div><div class="price">1 290 $</div></div>
+      </article>
+      <article class="product">
+        <div class="product-frame"><div class="ph" role="img" aria-label="Product 14"><span>Product 14</span></div><button class="wish"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.3 4 6.2 4c2.1 0 3.7 1.1 4.8 2.7C12.1 5.1 13.7 4 15.8 4 19.7 4 21.6 8.1 20 11.7 19.5 12.8 12 21 12 21z"/></svg></button></div>
+        <div class="product-info"><div><div class="product-brand">Lanvin</div><div class="product-name">Boy Wool Blazer</div></div><div class="price">1 290 $</div></div>
+      </article>
+      <article class="product">
+        <div class="product-frame"><div class="ph" role="img" aria-label="Product 15"><span>Product 15</span></div><button class="wish"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.3 4 6.2 4c2.1 0 3.7 1.1 4.8 2.7C12.1 5.1 13.7 4 15.8 4 19.7 4 21.6 8.1 20 11.7 19.5 12.8 12 21 12 21z"/></svg></button></div>
+        <div class="product-info"><div><div class="product-brand">Lanvin</div><div class="product-name">Boy Wool Blazer</div></div><div class="price">1 290 $</div></div>
+      </article>
+      <article class="product">
+        <div class="product-frame"><div class="ph" role="img" aria-label="Product 16"><span>Product 16</span></div><button class="wish"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.3 4 6.2 4c2.1 0 3.7 1.1 4.8 2.7C12.1 5.1 13.7 4 15.8 4 19.7 4 21.6 8.1 20 11.7 19.5 12.8 12 21 12 21z"/></svg></button></div>
+        <div class="product-info"><div><div class="product-brand">Lanvin</div><div class="product-name">Boy Wool Blazer</div></div><div class="price">1 290 $</div></div>
+      </article>
+      <article class="product">
+        <div class="product-frame"><div class="ph" role="img" aria-label="Product 17"><span>Product 17</span></div><button class="wish"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.3 4 6.2 4c2.1 0 3.7 1.1 4.8 2.7C12.1 5.1 13.7 4 15.8 4 19.7 4 21.6 8.1 20 11.7 19.5 12.8 12 21 12 21z"/></svg></button></div>
+        <div class="product-info"><div><div class="product-brand">Lanvin</div><div class="product-name">Boy Wool Blazer</div></div><div class="price">1 290 $</div></div>
+      </article>
+      <article class="product">
+        <div class="product-frame"><div class="ph" role="img" aria-label="Product 18"><span>Product 18</span></div><button class="wish"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.3 4 6.2 4c2.1 0 3.7 1.1 4.8 2.7C12.1 5.1 13.7 4 15.8 4 19.7 4 21.6 8.1 20 11.7 19.5 12.8 12 21 12 21z"/></svg></button></div>
+        <div class="product-info"><div><div class="product-brand">Lanvin</div><div class="product-name">Boy Wool Blazer</div></div><div class="price">1 290 $</div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Split block: tall image + 2x2 product stack -->
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="split-row reveal">
+      <div class="tall-media">
+        <div class="ph" role="img" aria-label="Tall lifestyle image closing the collection"><span>Tall lifestyle image closing the collection</span></div>
+      </div>
+      <article class="product">
+        <div class="product-frame"><div class="ph" role="img" aria-label="Product 19"><span>Product 19</span></div><button class="wish"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.3 4 6.2 4c2.1 0 3.7 1.1 4.8 2.7C12.1 5.1 13.7 4 15.8 4 19.7 4 21.6 8.1 20 11.7 19.5 12.8 12 21 12 21z"/></svg></button></div>
+        <div class="product-info"><div><div class="product-brand">Lanvin</div><div class="product-name">Boy Wool Blazer</div></div><div class="price">1 290 $</div></div>
+      </article>
+      <article class="product">
+        <div class="product-frame"><div class="ph" role="img" aria-label="Product 20"><span>Product 20</span></div><button class="wish"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.3 4 6.2 4c2.1 0 3.7 1.1 4.8 2.7C12.1 5.1 13.7 4 15.8 4 19.7 4 21.6 8.1 20 11.7 19.5 12.8 12 21 12 21z"/></svg></button></div>
+        <div class="product-info"><div><div class="product-brand">Lanvin</div><div class="product-name">Boy Wool Blazer</div></div><div class="price">1 290 $</div></div>
+      </article>
+      <article class="product">
+        <div class="product-frame"><div class="ph" role="img" aria-label="Product 21"><span>Product 21</span></div><button class="wish"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.3 4 6.2 4c2.1 0 3.7 1.1 4.8 2.7C12.1 5.1 13.7 4 15.8 4 19.7 4 21.6 8.1 20 11.7 19.5 12.8 12 21 12 21z"/></svg></button></div>
+        <div class="product-info"><div><div class="product-brand">Lanvin</div><div class="product-name">Boy Wool Blazer</div></div><div class="price">1 290 $</div></div>
+      </article>
+      <article class="product">
+        <div class="product-frame"><div class="ph" role="img" aria-label="Product 22"><span>Product 22</span></div><button class="wish"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.3 4 6.2 4c2.1 0 3.7 1.1 4.8 2.7C12.1 5.1 13.7 4 15.8 4 19.7 4 21.6 8.1 20 11.7 19.5 12.8 12 21 12 21z"/></svg></button></div>
+        <div class="product-info"><div><div class="product-brand">Lanvin</div><div class="product-name">Boy Wool Blazer</div></div><div class="price">1 290 $</div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap footer-inner">
+    <div class="footer-top">
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="#">Placeholder title</a>
+        <a href="#">Placeholder title</a>
+        <a href="#">Placeholder title</a>
+        <a href="#">Placeholder title</a>
+      </div>
+      <div class="footer-col">
+        <h4>Shipping/Returns</h4>
+        <a href="#">Placeholder title</a>
+        <a href="#">Placeholder title</a>
+        <a href="#">Placeholder title</a>
+        <a href="#">Placeholder title</a>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <a href="about.html">Our Story</a>
+        <a href="#">Placeholder title</a>
+        <a href="#">Placeholder title</a>
+        <a href="#">Placeholder title</a>
+      </div>
+      <div class="footer-col">
+        <h4>Social</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Ticktock</a>
+      </div>
+      <div class="footer-col newsletter">
+        <h4>Join Us</h4>
+        <p>Get 10% off your first order by subscribing to our weekly newsletter.</p>
+        <form class="sub-form" onsubmit="return false;">
+          <input type="email" placeholder="Email address" aria-label="Email address">
+          <button type="submit" aria-label="Subscribe"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-rule">
+      <ul class="legal-links">
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Sales and Refunds</a></li>
+        <li><a href="#">Legal</a></li>
+        <li><a href="#">Site Map</a></li>
+      </ul>
+      <span class="copyright">© 2026 All Rights Reserved</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.querySelector('.menu-toggle');
+  const navLeft = document.querySelector('.nav-left');
+  const navRight = document.querySelector('.nav-right');
+  toggle.addEventListener('click', () => {
+    const open = navLeft.style.display === 'flex';
+    [navLeft, navRight].forEach(el => {
+      el.style.display = open ? 'none' : 'flex';
+      el.style.cssText += open ? '' : 'position:absolute; left:0; right:0; top:78px; flex-direction:column; align-items:flex-start; background:#fff; padding:18px 22px; border-bottom:1px solid rgba(0,0,0,0.15); z-index:40;';
+    });
+    navRight.style.top = open ? '' : '160px';
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Product cards link through to the product detail page
+  document.querySelectorAll('.product').forEach(p => {
+    p.style.cursor = 'pointer';
+    p.addEventListener('click', (e) => {
+      if (e.target.closest('.wish')) return;
+      window.location.href = 'product.html';
+    });
+  });
+</script>
+
+</body>
+</html>
